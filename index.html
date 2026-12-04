@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stenter checklist – bản thử</title>
+<style>:root{--bg:#f5f6f8;--pn:#fff;--ln:#e4e7ec;--tx:#1d2430;--mu:#6b7486;--ac:#2f6fed;--acs:#eaf1fe;--ok:#2e9e6b;--wip:#d9921e;--bad:#d64545;--no:#a9b1bf}
+[data-theme=dark]{--bg:#12161d;--pn:#1a2029;--ln:#2a323f;--tx:#e5e9f0;--mu:#8d98aa;--ac:#6c9bff;--acs:#202d47;--no:#586273}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;display:flex}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input,textarea{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}button:hover{border-color:var(--ac)}button.p{background:var(--ac);border-color:var(--ac);color:#fff}button.on{background:var(--acs);border-color:var(--ac);color:var(--ac)}
+nav{width:190px;flex:none;background:var(--pn);border-right:1px solid var(--ln);padding:14px 10px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+nav h1{font-size:15px;margin:0 8px 14px}nav h1 small{display:block;color:var(--mu);font-weight:400;font-size:12px}
+nav button{border:0;text-align:left;background:none}nav button.on{background:var(--acs)}
+nav .foot{margin-top:auto;display:grid;gap:6px;padding-top:10px}
+main{flex:1;min-width:0;overflow:auto;padding:18px 22px}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:14px;margin:0 0 10px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px 16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));margin-bottom:12px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
+.kpi b{display:block;font-size:26px;font-weight:600}.kpi span{color:var(--mu);font-size:13px}.kpi{cursor:pointer}
+.br{display:grid;grid-template-columns:minmax(110px,38%) 1fr 78px;gap:8px;align-items:center;padding:3px 0;cursor:pointer;font-size:13px}
+.br:hover{color:var(--ac)}.br em{font-style:normal;text-align:right;color:var(--mu);font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--ln);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}.tools input[type=search]{min-width:220px;flex:1;max-width:340px}
+details.grp{background:var(--pn);border:1px solid var(--ln);border-radius:10px;margin-bottom:8px}
+details.grp>summary{padding:9px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
+details.grp>summary .bar{width:110px;margin-left:auto}details.grp>summary em{font-style:normal;color:var(--mu);font-size:12px;width:64px;text-align:right}
+.it{display:grid;grid-template-columns:12px minmax(90px,150px) 1fr 54px 70px;gap:10px;align-items:center;padding:7px 14px;border-top:1px solid var(--ln);cursor:pointer}
+.it:hover,.it.sel{background:var(--acs)}.it b{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it em{font-style:normal;color:var(--mu);font-size:12px;text-align:right}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--no);display:inline-block;flex:none}.s1{background:var(--wip)}.s2{background:var(--ok)}.s3{background:var(--bad)}
+.tag{font-size:11px;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--ln);color:var(--mu);white-space:nowrap}
+.warn{border-left:3px solid var(--wip);background:var(--bg);padding:7px 10px;border-radius:6px;margin:6px 0;font-size:13px}.warn.r{border-color:var(--bad)}
+#drawer{width:370px;flex:none;background:var(--pn);border-left:1px solid var(--ln);overflow:auto;padding:16px;display:none}
+#drawer.open{display:block}#drawer textarea{width:100%;min-height:70px}
+.step{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--ln);cursor:pointer}.step input{margin-top:4px;width:17px;height:17px;flex:none}
+.step small{display:block;color:var(--mu);font-size:11px}
+.cvw{position:relative;height:calc(100vh - 150px);min-height:360px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.cvw canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.tip{position:absolute;pointer-events:none;background:var(--pn);border:1px solid var(--ln);border-radius:7px;padding:4px 8px;font-size:12px;display:none;box-shadow:0 3px 12px #0002;white-space:nowrap}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-top:8px;flex-wrap:wrap}.legend span{display:flex;gap:5px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--pn)}th,td{border-bottom:1px solid var(--ln);padding:6px 8px;text-align:left}th{color:var(--mu);font-weight:500}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.f{display:grid;gap:4px;margin-bottom:8px;font-size:12px;color:var(--mu)}.f input{color:var(--tx)}
+nav h1 small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#print-area{display:none}
+body.printing{display:block;background:#fff;color:#000;height:auto}body.printing>:not(#print-area){display:none!important}body.printing #print-area{display:block;padding:16px;--ln:#999;--pn:#fff;--tx:#000;color:#000}
+.phead{display:flex;gap:8px;margin-bottom:12px}
+#print-area.rep table{margin-bottom:10px;font-size:11px}#print-area.rep th,#print-area.rep td{border:1px solid #999;padding:3px 5px;color:#000}#print-area.rep h1{font-size:18px}
+.labels{display:grid;grid-template-columns:repeat(2,95mm);gap:4mm}.label{display:flex;gap:3mm;align-items:center;border:1px dashed #888;padding:3mm;height:52mm;overflow:hidden;break-inside:avoid;font-size:9pt;line-height:1.35}.label svg{width:42mm;height:42mm;flex:none}.label b{font-size:16pt;word-break:break-all}.label>div{min-width:0;overflow:hidden}
+.labels.small{grid-template-columns:repeat(3,63mm);gap:2mm}.labels.small .label{height:34mm;font-size:6.5pt;padding:2mm}.labels.small svg{width:28mm;height:28mm}.labels.small b{font-size:10pt}
+.cam{position:fixed;inset:0;background:#000d;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.cam video{max-width:95%;max-height:75%}
+@page{margin:8mm}
+@media print{body.printing .phead{display:none}body.printing #print-area{padding:0}}
+
+body{height:100vh;height:100dvh;overflow:hidden}
+nav button{display:flex;gap:10px;align-items:center;padding:10px}
+nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--ac)}
+main>h2{display:none}
+.top{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:flex;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:3px;gap:2px;max-width:100%;overflow-x:auto}
+.seg button{border:0;white-space:nowrap}.seg button.on{background:var(--acs)}
+.prefs{display:flex;gap:8px;margin-left:auto}
+.filters{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap}.filters[hidden]{display:none}
+.it.row{grid-template-columns:12px minmax(0,1fr) 48px}.it.row>div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:10px;align-items:baseline}.it.row small{color:var(--mu);white-space:nowrap}
+details.fold>summary{cursor:pointer;font-weight:600;margin-bottom:6px}
+#mi{margin:8px 0}#mi summary{cursor:pointer;color:var(--mu);margin-bottom:8px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));align-items:start}
+.card{min-width:0}
+@media(max-width:900px){
+ body{flex-direction:column}
+ nav{order:2;width:auto;flex:none;flex-direction:row;border:0;border-top:1px solid var(--ln);padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:2px}
+ nav h1{display:none}
+ nav button{flex:1;min-width:0;flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;text-align:center}
+ nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ main{order:1;flex:1;min-height:0;padding:10px}
+ input:not([type=checkbox]),select,textarea{font-size:16px}
+ button,select,input:not([type=checkbox]):not([type=file]){min-height:42px}
+ nav button{min-height:50px}
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kpi{padding:8px}.kpi b{font-size:19px}.kpi span{font-size:11px;line-height:1.3;display:block}
+ .tools input[type=search]{min-width:0;flex:1;max-width:none}
+ .filters select{flex:1 1 45%;min-width:0}
+ .it{min-height:48px}
+ .it.row>div{display:flex;flex-direction:column;gap:0;min-width:0}.it.row b,.it.row span,.it.row small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .card .it{grid-template-columns:12px minmax(0,1fr) auto!important}.card .it>span{grid-column:2/-1}.card .it>input{grid-column:1}
+ .step{padding:12px 0}.step input{width:24px;height:24px}
+ #drawer{position:fixed;inset:0;width:100%;z-index:10;border:0;padding:12px 14px 40px}
+ #drawer>div:first-child{position:sticky;top:-12px;background:var(--pn);z-index:1;padding:8px 0}
+ .cvw{height:calc(100dvh - 235px);min-height:260px}
+ .legend{font-size:11px;gap:8px}.legend>span:last-child{display:none}
+ .card table{display:block;overflow-x:auto;white-space:nowrap}
+ .prefs{width:100%}.prefs>*{flex:1}
+}
+@media print{body{height:auto;overflow:visible}}
+body.printing{height:auto;overflow:visible}
+
+.dgrid{columns:320px;column-gap:12px}.dgrid>*{break-inside:avoid;margin-bottom:12px;display:block}
+@media(max-width:900px){
+ .tools input#scan{flex:1 0 100%}
+ .tools{min-width:0}.tools label{max-width:100%}
+ [data-view=mat] th:first-child,[data-view=mat] td:first-child{display:none}
+ [data-view=mat] .card table{display:table;white-space:normal;font-size:12px}[data-view=mat] td{word-break:break-word;padding:6px 4px}
+ [data-view=mat] td:nth-child(3),[data-view=mat] th:nth-child(3){display:none}
+ .cvw{height:calc(100dvh - 215px)}
+}
+@media(max-width:360px){
+ main{padding:8px}.seg button{padding:6px 7px;font-size:13px}
+ details.grp>summary{gap:6px;padding:9px 8px}details.grp>summary .bar{width:50px}details.grp>summary em{width:34px}
+ .it{padding-left:8px;padding-right:8px;gap:6px}.it.row{grid-template-columns:10px minmax(0,1fr) 34px}
+ .card{padding:12px 10px}
+}
+.f select,.f input{max-width:100%;min-width:0}
+:is([data-view=v2d],[data-view=v3d],[data-view=draw]){display:flex;flex-direction:column}
+:is([data-view=v2d],[data-view=v3d],[data-view=draw])>*{flex:none}
+:is([data-view=v2d],[data-view=v3d],[data-view=draw])>.cvw{flex:1;height:auto;min-height:220px}
+@media(max-width:900px){.tools input[type=search]{flex:1 1 160px}}
+
+nav .scanbtn{background:var(--ac);color:#fff;border-radius:10px}nav .scanbtn.on,nav button.scanbtn{color:#fff}
+.label .no{font:700 15px ui-monospace,monospace;letter-spacing:2px}
+#scanner{position:fixed;inset:0;z-index:30;background:var(--pn);color:var(--tx);display:flex;flex-direction:column;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+#scanner .sbar{display:flex;gap:8px;justify-content:space-between}#scanner .sbar>*{flex:1}#scanner .sbar>#sx{flex:0 0 48px}
+#scanner button,#scanner .btn{min-height:46px}#scanner .btn{display:flex;align-items:center;justify-content:center;border:1px solid var(--ln);border-radius:8px;cursor:pointer}
+#scanner .seg button{flex:1}
+.sview{position:relative;flex:1;min-height:110px;background:#000;border-radius:12px;overflow:hidden}.sview video{width:100%;height:100%;object-fit:cover}
+.aim{position:absolute;inset:0;margin:auto;width:min(60%,240px);aspect-ratio:1;max-height:80%;border:3px solid #fff9;border-radius:14px;pointer-events:none}
+#smsg{position:absolute;left:0;right:0;bottom:0;margin:0;padding:6px;background:#000a;color:#fff;text-align:center;font-size:13px}
+#scanner.nocam .aim{display:none}#scanner.nocam .sview{flex:0 0 70px;min-height:70px}
+#sres{display:flex;flex-direction:column;gap:6px;max-height:60%;overflow:auto;flex:none}#sres:empty{display:none}
+.shead{display:flex;justify-content:space-between;gap:8px;font-size:20px;word-break:break-all}
+.big{width:100%;min-height:56px!important;font-size:16px;font-weight:600}.big.ok{text-align:center;padding:14px;min-height:0!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:40px!important;font-size:13px}.chips button.on{background:var(--acs)}
+.slist{max-height:32vh;overflow:auto;flex:none}
+#sq{font-size:20px;padding:10px;width:100%;flex:none}#shits{display:flex;flex-direction:column;gap:4px}#shits button{text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:none}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:none}.keys button{font-size:20px;min-height:44px!important}
+#scanner.pad{overflow:auto}#scanner.pad #sres{max-height:none}#scanner.pad .sview{flex:1 0 110px}
+@media(max-height:700px){#scanner.pad .sview{flex:0 0 90px;min-height:90px}.keys button{min-height:40px!important}}
+html.ph body{max-width:430px;margin:0 auto;border-inline:1px solid var(--ln)}
+html.ph #drawer,html.ph #scanner{left:50%;right:auto;width:430px;transform:translateX(-50%)}
+html.ph .dgrid{columns:auto}html.ph .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media print{#scanner{display:none}}
+
+.lit{border-top:1px solid var(--ln)}.lhead{display:flex;align-items:stretch}
+.qk{display:flex;align-items:center;justify-content:center;flex:0 0 48px;cursor:pointer}.qk input{width:22px;height:22px}
+.lmain{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0!important;background:none!important;border-radius:0!important;text-align:left;padding:8px 10px 8px 0;color:inherit;font:inherit}
+.ltx{flex:1;min-width:0;display:block;overflow-wrap:anywhere}.ltx small{display:block;color:var(--mu)}.lmain em{font-style:normal;color:var(--mu);white-space:nowrap}.lmain u{text-decoration:none;color:var(--mu);width:12px}
+.lit.open{background:var(--acs)}.sub{background:var(--pn);padding:4px 10px 8px 48px}
+.sstep{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}.sstep input{width:20px;height:20px;flex:none}.sstep small{margin-left:8px;color:var(--mu)}
+.sub .tools{margin:8px 0 0}
+details.grp>summary input{width:20px;height:20px;flex:none}
+.bulk{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--pn);border:1px solid var(--ac);border-radius:10px;padding:8px;z-index:2}
+.bulk select{flex:1 1 180px;min-width:0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:8px;width:max-content;z-index:40;display:flex;gap:12px;align-items:center;background:#222;color:#fff;padding:8px 12px;border-radius:10px;max-width:94vw}
+#toast[hidden]{display:none}#toast button{background:#fff;color:#000}
+#whobox{position:fixed;inset:0;z-index:50;background:#0008;display:flex;align-items:flex-start;justify-content:center;padding:15vh 16px}#whobox .card{width:min(360px,100%)}#whobox input{width:100%}
+@media(max-width:900px){.sub{padding-left:14px}.sstep{min-height:46px}}
+</style></head><body><nav></nav><main></main><aside id="drawer"></aside>
+<script>const DATA={"items": [{"id": "CAB-0", "d": "PAN", "tag": "CAB-0", "n": ["Tủ điện", "Electrical cabinet", "Schaltschrank", "电控柜"], "x": 1400, "y": 3600, "z": 0, "zn": "CAB", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "wire", "pe", "meg", "fn"], "g": "cab", "src": "dwg", "q": 1, "u": "pcs", "box": [800, 600, 2100], "h": [], "ap": true}, {"id": "CAB-1", "d": "PAN", "tag": "CAB-1", "n": ["Tủ điện", "Electrical cabinet", "Schaltschrank", "电控柜"], "x": 2200, "y": 3600, "z": 0, "zn": "CAB", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "wire", "pe", "meg", "fn"], "g": "cab", "src": "dwg", "q": 1, "u": "pcs", "box": [800, 600, 2100], "h": [], "ap": true}, {"id": "CAB-2", "d": "PAN", "tag": "CAB-2", "n": ["Tủ điện", "Electrical cabinet", "Schaltschrank", "电控柜"], "x": 3000, "y": 3600, "z": 0, "zn": "CAB", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "wire", "pe", "meg", "fn"], "g": "cab", "src": "dwg", "q": 1, "u": "pcs", "box": [800, 600, 2100], "h": [], "ap": true}, {"id": "CAB-3", "d": "PAN", "tag": "CAB-3", "n": ["Tủ điện", "Electrical cabinet", "Schaltschrank", "电控柜"], "x": 3800, "y": 3600, "z": 0, "zn": "CAB", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "wire", "pe", "meg", "fn"], "g": "cab", "src": "dwg", "q": 1, "u": "pcs", "box": [800, 600, 2100], "h": [], "ap": true}, {"id": "CAB-4", "d": "PAN", "tag": "CAB-4", "n": ["Tủ điện", "Electrical cabinet", "Schaltschrank", "电控柜"], "x": 4800, "y": 3600, "z": 0, "zn": "CAB", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "wire", "pe", "meg", "fn"], "g": "cab", "src": "dwg", "q": 1, "u": "pcs", "box": [1200, 600, 2100], "h": [], "ap": true}, {"id": "CAB-5", "d": "PAN", "tag": "CAB-5", "n": ["Tủ điện", "Electrical cabinet", "Schaltschrank", "电控柜"], "x": 5800, "y": 3600, "z": 0, "zn": "CAB", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "wire", "pe", "meg", "fn"], "g": "cab", "src": "dwg", "q": 1, "u": "pcs", "box": [800, 600, 2100], "h": [], "ap": true}, {"id": "CAB-6", "d": "PAN", "tag": "CAB-6", "n": ["Tủ điện", "Electrical cabinet", "Schaltschrank", "电控柜"], "x": 6600, "y": 3600, "z": 0, "zn": "CAB", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "wire", "pe", "meg", "fn"], "g": "cab", "src": "dwg", "q": 1, "u": "pcs", "box": [800, 600, 2100], "h": [], "ap": true}, {"id": "CAB-7", "d": "PAN", "tag": "CAB-7", "n": ["Tủ điện", "Electrical cabinet", "Schaltschrank", "电控柜"], "x": 7400, "y": 3600, "z": 0, "zn": "CAB", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "wire", "pe", "meg", "fn"], "g": "cab", "src": "dwg", "q": 1, "u": "pcs", "box": [800, 600, 2100], "h": [], "ap": true}, {"id": "K01-FRAME", "d": "MEC", "tag": "K01-FRAME", "n": ["Khung và chân buồng 1", "Chamber 1 frame and feet", "Kammer 1: Rahmen und Füße", "1 号烘箱框架与底脚"], "x": 4630, "y": 0, "z": 300, "zn": "C1", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K01-PANEL", "d": "MEC", "tag": "K01-PANEL", "n": ["Tấm cách nhiệt, cửa, gioăng buồng 1", "Chamber 1 insulation panels, doors, seals", "Kammer 1: Isolierung, Türen, Dichtungen", "1 号烘箱保温板、门、密封条"], "x": 4630, "y": 950, "z": 1700, "zn": "C1", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["seal"], "ap": true}, {"id": "K01-NOZ", "d": "MEC", "tag": "K01-NOZ", "n": ["Vòi phun gió và lưới lọc xơ buồng 1", "Chamber 1 nozzles and lint screens", "Kammer 1: Düsen und Flusensiebe", "1 号烘箱喷嘴与滤网"], "x": 4630, "y": 0, "z": 1100, "zn": "C1", "st": ["rcv", "pos", "mnt", "lvl", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K01-FAN", "d": "MEC", "tag": "K01-FAN", "n": ["Cánh quạt tuần hoàn buồng 1", "Chamber 1 circulation fan wheels", "Kammer 1: Umluftventilatorräder", "1 号烘箱循环风机叶轮"], "x": 4630, "y": -700, "z": 2100, "zn": "C1", "st": ["rcv", "dmg", "pos", "mnt", "tq", "chk", "rot"], "g": "TPL", "src": "tpl", "q": 2, "u": "pcs", "h": ["fanw"], "ap": true}, {"id": "K01-BURN", "d": "PIP", "tag": "K01-BURN", "n": ["Cụm đầu đốt gas buồng 1", "Chamber 1 gas burner assembly", "Kammer 1: Gasbrenner", "1 号烘箱燃气燃烧器"], "x": 4630, "y": 700, "z": 1900, "zn": "C1", "st": ["rcv", "dmg", "pos", "mnt", "pipe", "leak", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K01-RAIL", "d": "MEC", "tag": "K01-RAIL", "n": ["Ray xích và trục vít chỉnh khổ buồng 1", "Chamber 1 chain rails and width spindles", "Kammer 1: Kettenschienen und Breitenspindeln", "1 号烘箱链条导轨与调幅丝杆"], "x": 4630, "y": 300, "z": 900, "zn": "C1", "st": ["rcv", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["rail"], "ap": true}, {"id": "K02-FRAME", "d": "MEC", "tag": "K02-FRAME", "n": ["Khung và chân buồng 2", "Chamber 2 frame and feet", "Kammer 2: Rahmen und Füße", "2 号烘箱框架与底脚"], "x": 5810, "y": 0, "z": 300, "zn": "C2", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K02-PANEL", "d": "MEC", "tag": "K02-PANEL", "n": ["Tấm cách nhiệt, cửa, gioăng buồng 2", "Chamber 2 insulation panels, doors, seals", "Kammer 2: Isolierung, Türen, Dichtungen", "2 号烘箱保温板、门、密封条"], "x": 5810, "y": 950, "z": 1700, "zn": "C2", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["seal"], "ap": true}, {"id": "K02-NOZ", "d": "MEC", "tag": "K02-NOZ", "n": ["Vòi phun gió và lưới lọc xơ buồng 2", "Chamber 2 nozzles and lint screens", "Kammer 2: Düsen und Flusensiebe", "2 号烘箱喷嘴与滤网"], "x": 5810, "y": 0, "z": 1100, "zn": "C2", "st": ["rcv", "pos", "mnt", "lvl", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K02-FAN", "d": "MEC", "tag": "K02-FAN", "n": ["Cánh quạt tuần hoàn buồng 2", "Chamber 2 circulation fan wheels", "Kammer 2: Umluftventilatorräder", "2 号烘箱循环风机叶轮"], "x": 5810, "y": -700, "z": 2100, "zn": "C2", "st": ["rcv", "dmg", "pos", "mnt", "tq", "chk", "rot"], "g": "TPL", "src": "tpl", "q": 2, "u": "pcs", "h": ["fanw"], "ap": true}, {"id": "K02-BURN", "d": "PIP", "tag": "K02-BURN", "n": ["Cụm đầu đốt gas buồng 2", "Chamber 2 gas burner assembly", "Kammer 2: Gasbrenner", "2 号烘箱燃气燃烧器"], "x": 5810, "y": 700, "z": 1900, "zn": "C2", "st": ["rcv", "dmg", "pos", "mnt", "pipe", "leak", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K02-RAIL", "d": "MEC", "tag": "K02-RAIL", "n": ["Ray xích và trục vít chỉnh khổ buồng 2", "Chamber 2 chain rails and width spindles", "Kammer 2: Kettenschienen und Breitenspindeln", "2 号烘箱链条导轨与调幅丝杆"], "x": 5810, "y": 300, "z": 900, "zn": "C2", "st": ["rcv", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["rail"], "ap": true}, {"id": "K03-FRAME", "d": "MEC", "tag": "K03-FRAME", "n": ["Khung và chân buồng 3", "Chamber 3 frame and feet", "Kammer 3: Rahmen und Füße", "3 号烘箱框架与底脚"], "x": 6990, "y": 0, "z": 300, "zn": "C3", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K03-PANEL", "d": "MEC", "tag": "K03-PANEL", "n": ["Tấm cách nhiệt, cửa, gioăng buồng 3", "Chamber 3 insulation panels, doors, seals", "Kammer 3: Isolierung, Türen, Dichtungen", "3 号烘箱保温板、门、密封条"], "x": 6990, "y": 950, "z": 1700, "zn": "C3", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["seal"], "ap": true}, {"id": "K03-NOZ", "d": "MEC", "tag": "K03-NOZ", "n": ["Vòi phun gió và lưới lọc xơ buồng 3", "Chamber 3 nozzles and lint screens", "Kammer 3: Düsen und Flusensiebe", "3 号烘箱喷嘴与滤网"], "x": 6990, "y": 0, "z": 1100, "zn": "C3", "st": ["rcv", "pos", "mnt", "lvl", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K03-FAN", "d": "MEC", "tag": "K03-FAN", "n": ["Cánh quạt tuần hoàn buồng 3", "Chamber 3 circulation fan wheels", "Kammer 3: Umluftventilatorräder", "3 号烘箱循环风机叶轮"], "x": 6990, "y": -700, "z": 2100, "zn": "C3", "st": ["rcv", "dmg", "pos", "mnt", "tq", "chk", "rot"], "g": "TPL", "src": "tpl", "q": 2, "u": "pcs", "h": ["fanw"], "ap": true}, {"id": "K03-BURN", "d": "PIP", "tag": "K03-BURN", "n": ["Cụm đầu đốt gas buồng 3", "Chamber 3 gas burner assembly", "Kammer 3: Gasbrenner", "3 号烘箱燃气燃烧器"], "x": 6990, "y": 700, "z": 1900, "zn": "C3", "st": ["rcv", "dmg", "pos", "mnt", "pipe", "leak", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K03-RAIL", "d": "MEC", "tag": "K03-RAIL", "n": ["Ray xích và trục vít chỉnh khổ buồng 3", "Chamber 3 chain rails and width spindles", "Kammer 3: Kettenschienen und Breitenspindeln", "3 号烘箱链条导轨与调幅丝杆"], "x": 6990, "y": 300, "z": 900, "zn": "C3", "st": ["rcv", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["rail"], "ap": true}, {"id": "K04-FRAME", "d": "MEC", "tag": "K04-FRAME", "n": ["Khung và chân buồng 4", "Chamber 4 frame and feet", "Kammer 4: Rahmen und Füße", "4 号烘箱框架与底脚"], "x": 8170, "y": 0, "z": 300, "zn": "C4", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K04-PANEL", "d": "MEC", "tag": "K04-PANEL", "n": ["Tấm cách nhiệt, cửa, gioăng buồng 4", "Chamber 4 insulation panels, doors, seals", "Kammer 4: Isolierung, Türen, Dichtungen", "4 号烘箱保温板、门、密封条"], "x": 8170, "y": 950, "z": 1700, "zn": "C4", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["seal"], "ap": true}, {"id": "K04-NOZ", "d": "MEC", "tag": "K04-NOZ", "n": ["Vòi phun gió và lưới lọc xơ buồng 4", "Chamber 4 nozzles and lint screens", "Kammer 4: Düsen und Flusensiebe", "4 号烘箱喷嘴与滤网"], "x": 8170, "y": 0, "z": 1100, "zn": "C4", "st": ["rcv", "pos", "mnt", "lvl", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K04-FAN", "d": "MEC", "tag": "K04-FAN", "n": ["Cánh quạt tuần hoàn buồng 4", "Chamber 4 circulation fan wheels", "Kammer 4: Umluftventilatorräder", "4 号烘箱循环风机叶轮"], "x": 8170, "y": -700, "z": 2100, "zn": "C4", "st": ["rcv", "dmg", "pos", "mnt", "tq", "chk", "rot"], "g": "TPL", "src": "tpl", "q": 2, "u": "pcs", "h": ["fanw"], "ap": true}, {"id": "K04-BURN", "d": "PIP", "tag": "K04-BURN", "n": ["Cụm đầu đốt gas buồng 4", "Chamber 4 gas burner assembly", "Kammer 4: Gasbrenner", "4 号烘箱燃气燃烧器"], "x": 8170, "y": 700, "z": 1900, "zn": "C4", "st": ["rcv", "dmg", "pos", "mnt", "pipe", "leak", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K04-RAIL", "d": "MEC", "tag": "K04-RAIL", "n": ["Ray xích và trục vít chỉnh khổ buồng 4", "Chamber 4 chain rails and width spindles", "Kammer 4: Kettenschienen und Breitenspindeln", "4 号烘箱链条导轨与调幅丝杆"], "x": 8170, "y": 300, "z": 900, "zn": "C4", "st": ["rcv", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["rail"], "ap": true}, {"id": "K05-FRAME", "d": "MEC", "tag": "K05-FRAME", "n": ["Khung và chân buồng 5", "Chamber 5 frame and feet", "Kammer 5: Rahmen und Füße", "5 号烘箱框架与底脚"], "x": 9350, "y": 0, "z": 300, "zn": "C5", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K05-PANEL", "d": "MEC", "tag": "K05-PANEL", "n": ["Tấm cách nhiệt, cửa, gioăng buồng 5", "Chamber 5 insulation panels, doors, seals", "Kammer 5: Isolierung, Türen, Dichtungen", "5 号烘箱保温板、门、密封条"], "x": 9350, "y": 950, "z": 1700, "zn": "C5", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["seal"], "ap": true}, {"id": "K05-NOZ", "d": "MEC", "tag": "K05-NOZ", "n": ["Vòi phun gió và lưới lọc xơ buồng 5", "Chamber 5 nozzles and lint screens", "Kammer 5: Düsen und Flusensiebe", "5 号烘箱喷嘴与滤网"], "x": 9350, "y": 0, "z": 1100, "zn": "C5", "st": ["rcv", "pos", "mnt", "lvl", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K05-FAN", "d": "MEC", "tag": "K05-FAN", "n": ["Cánh quạt tuần hoàn buồng 5", "Chamber 5 circulation fan wheels", "Kammer 5: Umluftventilatorräder", "5 号烘箱循环风机叶轮"], "x": 9350, "y": -700, "z": 2100, "zn": "C5", "st": ["rcv", "dmg", "pos", "mnt", "tq", "chk", "rot"], "g": "TPL", "src": "tpl", "q": 2, "u": "pcs", "h": ["fanw"], "ap": true}, {"id": "K05-BURN", "d": "PIP", "tag": "K05-BURN", "n": ["Cụm đầu đốt gas buồng 5", "Chamber 5 gas burner assembly", "Kammer 5: Gasbrenner", "5 号烘箱燃气燃烧器"], "x": 9350, "y": 700, "z": 1900, "zn": "C5", "st": ["rcv", "dmg", "pos", "mnt", "pipe", "leak", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K05-RAIL", "d": "MEC", "tag": "K05-RAIL", "n": ["Ray xích và trục vít chỉnh khổ buồng 5", "Chamber 5 chain rails and width spindles", "Kammer 5: Kettenschienen und Breitenspindeln", "5 号烘箱链条导轨与调幅丝杆"], "x": 9350, "y": 300, "z": 900, "zn": "C5", "st": ["rcv", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["rail"], "ap": true}, {"id": "K06-FRAME", "d": "MEC", "tag": "K06-FRAME", "n": ["Khung và chân buồng 6", "Chamber 6 frame and feet", "Kammer 6: Rahmen und Füße", "6 号烘箱框架与底脚"], "x": 10530, "y": 0, "z": 300, "zn": "C6", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K06-PANEL", "d": "MEC", "tag": "K06-PANEL", "n": ["Tấm cách nhiệt, cửa, gioăng buồng 6", "Chamber 6 insulation panels, doors, seals", "Kammer 6: Isolierung, Türen, Dichtungen", "6 号烘箱保温板、门、密封条"], "x": 10530, "y": 950, "z": 1700, "zn": "C6", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["seal"], "ap": true}, {"id": "K06-NOZ", "d": "MEC", "tag": "K06-NOZ", "n": ["Vòi phun gió và lưới lọc xơ buồng 6", "Chamber 6 nozzles and lint screens", "Kammer 6: Düsen und Flusensiebe", "6 号烘箱喷嘴与滤网"], "x": 10530, "y": 0, "z": 1100, "zn": "C6", "st": ["rcv", "pos", "mnt", "lvl", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K06-FAN", "d": "MEC", "tag": "K06-FAN", "n": ["Cánh quạt tuần hoàn buồng 6", "Chamber 6 circulation fan wheels", "Kammer 6: Umluftventilatorräder", "6 号烘箱循环风机叶轮"], "x": 10530, "y": -700, "z": 2100, "zn": "C6", "st": ["rcv", "dmg", "pos", "mnt", "tq", "chk", "rot"], "g": "TPL", "src": "tpl", "q": 2, "u": "pcs", "h": ["fanw"], "ap": true}, {"id": "K06-BURN", "d": "PIP", "tag": "K06-BURN", "n": ["Cụm đầu đốt gas buồng 6", "Chamber 6 gas burner assembly", "Kammer 6: Gasbrenner", "6 号烘箱燃气燃烧器"], "x": 10530, "y": 700, "z": 1900, "zn": "C6", "st": ["rcv", "dmg", "pos", "mnt", "pipe", "leak", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K06-RAIL", "d": "MEC", "tag": "K06-RAIL", "n": ["Ray xích và trục vít chỉnh khổ buồng 6", "Chamber 6 chain rails and width spindles", "Kammer 6: Kettenschienen und Breitenspindeln", "6 号烘箱链条导轨与调幅丝杆"], "x": 10530, "y": 300, "z": 900, "zn": "C6", "st": ["rcv", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["rail"], "ap": true}, {"id": "K07-FRAME", "d": "MEC", "tag": "K07-FRAME", "n": ["Khung và chân buồng 7", "Chamber 7 frame and feet", "Kammer 7: Rahmen und Füße", "7 号烘箱框架与底脚"], "x": 11710, "y": 0, "z": 300, "zn": "C7", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K07-PANEL", "d": "MEC", "tag": "K07-PANEL", "n": ["Tấm cách nhiệt, cửa, gioăng buồng 7", "Chamber 7 insulation panels, doors, seals", "Kammer 7: Isolierung, Türen, Dichtungen", "7 号烘箱保温板、门、密封条"], "x": 11710, "y": 950, "z": 1700, "zn": "C7", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["seal"], "ap": true}, {"id": "K07-NOZ", "d": "MEC", "tag": "K07-NOZ", "n": ["Vòi phun gió và lưới lọc xơ buồng 7", "Chamber 7 nozzles and lint screens", "Kammer 7: Düsen und Flusensiebe", "7 号烘箱喷嘴与滤网"], "x": 11710, "y": 0, "z": 1100, "zn": "C7", "st": ["rcv", "pos", "mnt", "lvl", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K07-FAN", "d": "MEC", "tag": "K07-FAN", "n": ["Cánh quạt tuần hoàn buồng 7", "Chamber 7 circulation fan wheels", "Kammer 7: Umluftventilatorräder", "7 号烘箱循环风机叶轮"], "x": 11710, "y": -700, "z": 2100, "zn": "C7", "st": ["rcv", "dmg", "pos", "mnt", "tq", "chk", "rot"], "g": "TPL", "src": "tpl", "q": 2, "u": "pcs", "h": ["fanw"], "ap": true}, {"id": "K07-BURN", "d": "PIP", "tag": "K07-BURN", "n": ["Cụm đầu đốt gas buồng 7", "Chamber 7 gas burner assembly", "Kammer 7: Gasbrenner", "7 号烘箱燃气燃烧器"], "x": 11710, "y": 700, "z": 1900, "zn": "C7", "st": ["rcv", "dmg", "pos", "mnt", "pipe", "leak", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K07-RAIL", "d": "MEC", "tag": "K07-RAIL", "n": ["Ray xích và trục vít chỉnh khổ buồng 7", "Chamber 7 chain rails and width spindles", "Kammer 7: Kettenschienen und Breitenspindeln", "7 号烘箱链条导轨与调幅丝杆"], "x": 11710, "y": 300, "z": 900, "zn": "C7", "st": ["rcv", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["rail"], "ap": true}, {"id": "K08-FRAME", "d": "MEC", "tag": "K08-FRAME", "n": ["Khung và chân buồng 8", "Chamber 8 frame and feet", "Kammer 8: Rahmen und Füße", "8 号烘箱框架与底脚"], "x": 12890, "y": 0, "z": 300, "zn": "C8", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K08-PANEL", "d": "MEC", "tag": "K08-PANEL", "n": ["Tấm cách nhiệt, cửa, gioăng buồng 8", "Chamber 8 insulation panels, doors, seals", "Kammer 8: Isolierung, Türen, Dichtungen", "8 号烘箱保温板、门、密封条"], "x": 12890, "y": 950, "z": 1700, "zn": "C8", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["seal"], "ap": true}, {"id": "K08-NOZ", "d": "MEC", "tag": "K08-NOZ", "n": ["Vòi phun gió và lưới lọc xơ buồng 8", "Chamber 8 nozzles and lint screens", "Kammer 8: Düsen und Flusensiebe", "8 号烘箱喷嘴与滤网"], "x": 12890, "y": 0, "z": 1100, "zn": "C8", "st": ["rcv", "pos", "mnt", "lvl", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K08-FAN", "d": "MEC", "tag": "K08-FAN", "n": ["Cánh quạt tuần hoàn buồng 8", "Chamber 8 circulation fan wheels", "Kammer 8: Umluftventilatorräder", "8 号烘箱循环风机叶轮"], "x": 12890, "y": -700, "z": 2100, "zn": "C8", "st": ["rcv", "dmg", "pos", "mnt", "tq", "chk", "rot"], "g": "TPL", "src": "tpl", "q": 2, "u": "pcs", "h": ["fanw"], "ap": true}, {"id": "K08-BURN", "d": "PIP", "tag": "K08-BURN", "n": ["Cụm đầu đốt gas buồng 8", "Chamber 8 gas burner assembly", "Kammer 8: Gasbrenner", "8 号烘箱燃气燃烧器"], "x": 12890, "y": 700, "z": 1900, "zn": "C8", "st": ["rcv", "dmg", "pos", "mnt", "pipe", "leak", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K08-RAIL", "d": "MEC", "tag": "K08-RAIL", "n": ["Ray xích và trục vít chỉnh khổ buồng 8", "Chamber 8 chain rails and width spindles", "Kammer 8: Kettenschienen und Breitenspindeln", "8 号烘箱链条导轨与调幅丝杆"], "x": 12890, "y": 300, "z": 900, "zn": "C8", "st": ["rcv", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["rail"], "ap": true}, {"id": "K09-FRAME", "d": "MEC", "tag": "K09-FRAME", "n": ["Khung và chân buồng 9", "Chamber 9 frame and feet", "Kammer 9: Rahmen und Füße", "9 号烘箱框架与底脚"], "x": 14070, "y": 0, "z": 300, "zn": "C9", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K09-PANEL", "d": "MEC", "tag": "K09-PANEL", "n": ["Tấm cách nhiệt, cửa, gioăng buồng 9", "Chamber 9 insulation panels, doors, seals", "Kammer 9: Isolierung, Türen, Dichtungen", "9 号烘箱保温板、门、密封条"], "x": 14070, "y": 950, "z": 1700, "zn": "C9", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["seal"], "ap": true}, {"id": "K09-NOZ", "d": "MEC", "tag": "K09-NOZ", "n": ["Vòi phun gió và lưới lọc xơ buồng 9", "Chamber 9 nozzles and lint screens", "Kammer 9: Düsen und Flusensiebe", "9 号烘箱喷嘴与滤网"], "x": 14070, "y": 0, "z": 1100, "zn": "C9", "st": ["rcv", "pos", "mnt", "lvl", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K09-FAN", "d": "MEC", "tag": "K09-FAN", "n": ["Cánh quạt tuần hoàn buồng 9", "Chamber 9 circulation fan wheels", "Kammer 9: Umluftventilatorräder", "9 号烘箱循环风机叶轮"], "x": 14070, "y": -700, "z": 2100, "zn": "C9", "st": ["rcv", "dmg", "pos", "mnt", "tq", "chk", "rot"], "g": "TPL", "src": "tpl", "q": 2, "u": "pcs", "h": ["fanw"], "ap": true}, {"id": "K09-BURN", "d": "PIP", "tag": "K09-BURN", "n": ["Cụm đầu đốt gas buồng 9", "Chamber 9 gas burner assembly", "Kammer 9: Gasbrenner", "9 号烘箱燃气燃烧器"], "x": 14070, "y": 700, "z": 1900, "zn": "C9", "st": ["rcv", "dmg", "pos", "mnt", "pipe", "leak", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K09-RAIL", "d": "MEC", "tag": "K09-RAIL", "n": ["Ray xích và trục vít chỉnh khổ buồng 9", "Chamber 9 chain rails and width spindles", "Kammer 9: Kettenschienen und Breitenspindeln", "9 号烘箱链条导轨与调幅丝杆"], "x": 14070, "y": 300, "z": 900, "zn": "C9", "st": ["rcv", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["rail"], "ap": true}, {"id": "K10-FRAME", "d": "MEC", "tag": "K10-FRAME", "n": ["Khung và chân buồng 10", "Chamber 10 frame and feet", "Kammer 10: Rahmen und Füße", "10 号烘箱框架与底脚"], "x": 15250, "y": 0, "z": 300, "zn": "C10", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K10-PANEL", "d": "MEC", "tag": "K10-PANEL", "n": ["Tấm cách nhiệt, cửa, gioăng buồng 10", "Chamber 10 insulation panels, doors, seals", "Kammer 10: Isolierung, Türen, Dichtungen", "10 号烘箱保温板、门、密封条"], "x": 15250, "y": 950, "z": 1700, "zn": "C10", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["seal"], "ap": true}, {"id": "K10-NOZ", "d": "MEC", "tag": "K10-NOZ", "n": ["Vòi phun gió và lưới lọc xơ buồng 10", "Chamber 10 nozzles and lint screens", "Kammer 10: Düsen und Flusensiebe", "10 号烘箱喷嘴与滤网"], "x": 15250, "y": 0, "z": 1100, "zn": "C10", "st": ["rcv", "pos", "mnt", "lvl", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K10-FAN", "d": "MEC", "tag": "K10-FAN", "n": ["Cánh quạt tuần hoàn buồng 10", "Chamber 10 circulation fan wheels", "Kammer 10: Umluftventilatorräder", "10 号烘箱循环风机叶轮"], "x": 15250, "y": -700, "z": 2100, "zn": "C10", "st": ["rcv", "dmg", "pos", "mnt", "tq", "chk", "rot"], "g": "TPL", "src": "tpl", "q": 2, "u": "pcs", "h": ["fanw"], "ap": true}, {"id": "K10-BURN", "d": "PIP", "tag": "K10-BURN", "n": ["Cụm đầu đốt gas buồng 10", "Chamber 10 gas burner assembly", "Kammer 10: Gasbrenner", "10 号烘箱燃气燃烧器"], "x": 15250, "y": 700, "z": 1900, "zn": "C10", "st": ["rcv", "dmg", "pos", "mnt", "pipe", "leak", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "K10-RAIL", "d": "MEC", "tag": "K10-RAIL", "n": ["Ray xích và trục vít chỉnh khổ buồng 10", "Chamber 10 chain rails and width spindles", "Kammer 10: Kettenschienen und Breitenspindeln", "10 号烘箱链条导轨与调幅丝杆"], "x": 15250, "y": 300, "z": 900, "zn": "C10", "st": ["rcv", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["rail"], "ap": true}, {"id": "FND", "d": "MEC", "tag": "FND", "n": ["Nền móng, đường tâm máy, cao độ chuẩn", "Foundation, machine centreline, datum", "Fundament, Maschinenmitte, Höhenbezug", "地基、机器中心线、基准标高"], "x": 2000, "y": 0, "z": 0, "zn": "IN", "st": ["pos", "lvl", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "IN-FRAME", "d": "MEC", "tag": "IN-FRAME", "n": ["Khung đầu vào và sàn thao tác", "Inlet frame and platform", "Einlaufgestell und Podest", "进布机架与操作平台"], "x": 1200, "y": 0, "z": 200, "zn": "IN", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "IN-PADDER", "d": "MEC", "tag": "IN-PADDER", "n": ["Cụm padder (trục ép, máng hóa chất)", "Padder (rollers, trough)", "Foulard (Walzen, Trog)", "轧车（轧辊、液槽）"], "x": 700, "y": 0, "z": 900, "zn": "IN", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "IN-GUIDE", "d": "MEC", "tag": "IN-GUIDE", "n": ["Trục dẫn vải, dẫn biên", "Guide rollers and selvedge guiders", "Leitwalzen und Kantenführer", "导布辊与扩边装置"], "x": 2000, "y": 0, "z": 900, "zn": "IN", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "IN-OVER", "d": "MEC", "tag": "IN-OVER", "n": ["Cụm overfeed và ghim kim", "Overfeed and pinning unit", "Voreilung und Nadelstation", "超喂与上针装置"], "x": 3000, "y": 0, "z": 1200, "zn": "IN", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "CH-CHAIN", "d": "MEC", "tag": "CH-CHAIN", "n": ["Xích kim hai bên (nối, căng xích)", "Pin chains both sides (join, tension)", "Nadelketten beidseitig (Verbinden, Spannen)", "两侧针链（连接、张紧）"], "x": 10000, "y": 500, "z": 900, "zn": "C6", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "chk", "rot"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "CH-LUB", "d": "PIP", "tag": "CH-LUB", "n": ["Hệ bôi trơn xích và ray", "Chain and rail lubrication", "Ketten- und Schienenschmierung", "链条与导轨润滑系统"], "x": 3500, "y": 900, "z": 600, "zn": "IN", "st": ["rcv", "pos", "mnt", "pipe", "leak", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "OUT-FRAME", "d": "MEC", "tag": "OUT-FRAME", "n": ["Khung đầu ra", "Outlet frame", "Auslaufgestell", "出布机架"], "x": 17500, "y": 0, "z": 200, "zn": "OUT", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "OUT-COOL", "d": "MEC", "tag": "OUT-COOL", "n": ["Trống làm mát / vùng làm nguội", "Cooling drum / cooling zone", "Kühltrommel / Kühlfeld", "冷却辊/冷却区"], "x": 17300, "y": 0, "z": 1400, "zn": "OUT", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk", "rot"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "OUT-PLAIT", "d": "MEC", "tag": "OUT-PLAIT", "n": ["Cụm ra vải: xếp / cuốn vải", "Delivery: plaiter / winder", "Auslauf: Ableger / Wickler", "出布：落布/打卷装置"], "x": 19000, "y": 0, "z": 800, "zn": "OUT", "st": ["rcv", "dmg", "pos", "mnt", "lvl", "tq", "chk", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "EXH-DUCT", "d": "PIP", "tag": "EXH-DUCT", "n": ["Ống gió thải và quạt hút", "Exhaust ducts and fans", "Abluftkanäle und Ventilatoren", "排风管道与风机"], "x": 10000, "y": 0, "z": 3100, "zn": "C6", "st": ["rcv", "pos", "mnt", "pipe", "chk", "rot"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "GAS-MAIN", "d": "PIP", "tag": "GAS-MAIN", "n": ["Đường gas chính, van khoá, lọc, điều áp", "Main gas line, shut-off, filter, regulator", "Gashauptleitung, Absperrung, Filter, Regler", "燃气主管、关断阀、过滤器、调压器"], "x": 500, "y": -1500, "z": 900, "zn": "IN", "st": ["rcv", "pos", "mnt", "pipe", "leak", "io", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "AIR-MAIN", "d": "PIP", "tag": "AIR-MAIN", "n": ["Đường khí nén và bộ lọc điều áp", "Compressed air line and service unit", "Druckluftleitung und Wartungseinheit", "压缩空气管路与气源处理"], "x": 2500, "y": -1500, "z": 500, "zn": "IN", "st": ["rcv", "pos", "mnt", "pipe", "leak", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "WAT-MAIN", "d": "PIP", "tag": "WAT-MAIN", "n": ["Đường nước và thoát nước", "Water supply and drain", "Wasserzu- und -ablauf", "给排水管路"], "x": 500, "y": 1500, "z": 300, "zn": "IN", "st": ["rcv", "pos", "mnt", "pipe", "leak", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "TRAY", "d": "MEC", "tag": "TRAY", "n": ["Máng cáp và giá đỡ", "Cable trays and supports", "Kabelrinnen und Halterungen", "电缆桥架与支架"], "x": 10000, "y": 1900, "z": 2900, "zn": "C6", "st": ["rcv", "pos", "mnt", "lvl", "tq", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": ["tray"], "ap": true}, {"id": "CAB-FLOOR", "d": "COM", "tag": "CAB-FLOOR", "n": ["Tủ điện cách điểm \"A\" tối đa 10 m", "Switch cabinets max. 10 m from point \"A\"", "Schaltschränke max. 10 m vom Punkt \"A\"", "电柜距 “A” 点不超过 10 米"], "x": 4000, "y": 3600, "z": 0, "zn": "CAB", "st": ["chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "PE-SYS", "d": "COM", "tag": "PE-SYS", "n": ["Hệ tiếp địa bảo vệ toàn máy", "Protective earthing of whole machine", "Schutzerdung der Gesamtmaschine", "整机保护接地"], "x": 9000, "y": 1500, "z": 100, "zn": "C5", "st": ["wire", "meg", "chk"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "ESTOP", "d": "COM", "tag": "ESTOP", "n": ["Kiểm tra mọi nút dừng khẩn và dây kéo", "Test all E-stops and pull cords", "Alle Not-Halt und Reißleinen prüfen", "测试全部急停与拉绳开关"], "x": 1746, "y": 1700, "z": 1200, "zn": "IN", "st": ["io", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "GAS-PURGE", "d": "COM", "tag": "GAS-PURGE", "n": ["Thử kín gas và chu trình purge buồng sấy", "Gas tightness test and chamber purge", "Gasdichtheit und Vorspülung prüfen", "燃气检漏与烘房吹扫"], "x": 5000, "y": 900, "z": 1900, "zn": "C1", "st": ["leak", "io", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "FIRE", "d": "COM", "tag": "FIRE", "n": ["Kiểm tra cảnh báo quá nhiệt / báo cháy (935)", "Over-temperature / fire alarm test (935)", "Übertemperatur-/Brandalarm testen (935)", "超温/火警测试 (935)"], "x": 2000, "y": 1300, "z": 1200, "zn": "IN", "st": ["io", "fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}, {"id": "PRM", "d": "COM", "tag": "PRM", "n": ["Sao lưu chương trình PLC, HMI, tham số biến tần", "Back up PLC, HMI and drive parameters", "Sicherung SPS, HMI, Antriebsparameter", "备份 PLC、HMI 与变频器参数"], "x": 6000, "y": 3600, "z": 1000, "zn": "CAB", "st": ["fn"], "g": "TPL", "src": "tpl", "q": 1, "u": "set", "h": [], "ap": true}], "steps": {"rcv": [0, ["Nhận hàng, kiểm tra mã và số lượng", "Receive; check part no. and quantity", "Wareneingang: Artikelnr. und Menge prüfen", "到货清点，核对料号和数量"]], "dmg": [0, ["Kiểm tra ngoại quan, tem nhãn", "Check for damage and labels", "Sichtprüfung und Typenschild", "外观及铭牌检查"]], "pos": [1, ["Xác định đúng vị trí theo bản vẽ", "Confirm position against drawing", "Position laut Zeichnung prüfen", "按图纸确认安装位置"]], "mnt": [1, ["Lắp cố định", "Mount and fix", "Montieren und befestigen", "安装固定"]], "lvl": [1, ["Cân chỉnh thăng bằng / thẳng hàng", "Level and align", "Ausrichten (Wasserwaage/Flucht)", "找平与对中"]], "tq": [1, ["Siết đủ lực và đánh dấu bu lông", "Torque and mark bolts", "Schrauben anziehen und markieren", "按扭矩紧固并划线标记"]], "pipe": [2, ["Đấu nối đường ống / ống gió", "Connect piping / ducting", "Rohre / Kanäle anschließen", "连接管道/风管"]], "tray": [3, ["Kéo cáp đúng tuyến, tách động lực và điều khiển", "Route cable; separate power and control", "Kabel verlegen; Leistung und Steuerung trennen", "敷设电缆，动力与控制分开"]], "lbl": [3, ["Đánh nhãn cáp hai đầu", "Label both cable ends", "Beide Kabelenden beschriften", "电缆两端挂标识"]], "tA": [4, ["Đấu nối đầu nguồn (tủ/hộp)", "Terminate at source (cabinet/box)", "Quellseite auflegen (Schrank/Kasten)", "电源端接线（柜/盒）"]], "tB": [4, ["Đấu nối đầu thiết bị", "Terminate at device end", "Geräteseite auflegen", "设备端接线"]], "wire": [4, ["Đấu dây thiết bị theo sơ đồ", "Wire device per circuit diagram", "Gerät laut Schaltplan anschließen", "按电路图接线"]], "pe": [4, ["Tiếp địa PE / lưới chống nhiễu", "Connect PE / shield", "PE / Schirm auflegen", "接地 PE / 屏蔽层"]], "meg": [5, ["Đo thông mạch và cách điện", "Continuity and insulation test", "Durchgang und Isolation messen", "通断与绝缘测试"]], "chk": [5, ["Kiểm tra nguội (cơ khí, tay quay, kín khít)", "Cold check (mechanical, free run, tightness)", "Kaltprüfung (Mechanik, Leichtgang, Dichtheit)", "冷态检查（机械、盘车、密封）"]], "io": [5, ["Kiểm tra tín hiệu I/O với PLC", "Verify I/O signal to PLC", "E/A-Signal zur SPS prüfen", "核对 PLC I/O 信号"]], "rot": [6, ["Chạy thử, kiểm tra chiều quay và dòng", "Test run; direction and current", "Probelauf: Drehrichtung und Strom", "试运行：转向与电流"]], "fn": [6, ["Chạy thử chức năng", "Functional test", "Funktionstest", "功能测试"]], "leak": [5, ["Thử kín / thử rò", "Leak test", "Dichtheitsprüfung", "气密/泄漏测试"]]}, "phase": [["Nhận vật tư", "Receiving", "Wareneingang", "到货"], ["Lắp cơ khí", "Mechanical", "Mechanik", "机械安装"], ["Đường ống", "Piping", "Verrohrung", "管路"], ["Kéo cáp", "Cabling", "Verkabelung", "布线"], ["Đấu nối", "Termination", "Anschluss", "接线"], ["Kiểm tra nguội", "Cold check", "Kaltprüfung", "冷态检查"], ["Chạy thử", "Commissioning", "Inbetriebnahme", "调试"]], "disc": {"MEC": ["Cơ khí", "Mechanical", "Mechanik", "机械"], "ELE": ["Thiết bị điện", "Electrical devices", "Elektrogeräte", "电气元件"], "CAB": ["Cáp điện", "Cables", "Kabel", "电缆"], "PAN": ["Tủ, bàn, hộp, biến tần", "Cabinets and drives", "Schränke und Umrichter", "电柜与变频器"], "PIP": ["Gas, khí nén, nước, gió thải", "Gas, air, water, exhaust", "Gas, Druckluft, Wasser, Abluft", "燃气、气、水、排风"], "COM": ["An toàn và chạy thử", "Safety and commissioning", "Sicherheit und Inbetriebnahme", "安全与调试"]}, "hint": {"inner": ["Danh sách cáp ghi là \"intern\" (đấu nội bộ).", "Cable list marks this as \"intern\" (internal wiring).", "In der Kabelliste als \"intern\" geführt.", "电缆表标记为 “intern”（内部接线）。"], "ends": ["Chưa trích được đủ hai đầu cáp: đối chiếu sơ đồ trước khi đấu.", "Both cable ends could not be extracted: check the diagram.", "Kabelenden nicht vollständig erfasst: Schaltplan prüfen.", "未能提取电缆两端信息，请核对图纸。"], "nopos": ["Thiết bị có trong danh sách cáp nhưng không thấy trên sơ đồ vị trí: xác nhận vị trí thực tế.", "In cable list but not on the position plan: confirm location.", "In Kabelliste, nicht im Lageplan: Ort bestätigen.", "电缆表中有但位置图中未见：请确认实际位置。"], "inv": ["Kiểm tra đấu CAN/PN, DIP/địa chỉ và nạp đúng tham số.", "Check CAN/PN wiring, addresses and load the correct parameter set.", "CAN/PN-Verdrahtung, Adressen und Parametersatz prüfen.", "检查 CAN/PN 接线、地址并下载正确参数。"], "shield": ["Cáp có lưới: tiếp lưới 360° đúng quy định.", "Screened cable: bond the screen 360°.", "Geschirmtes Kabel: Schirm 360° auflegen.", "屏蔽电缆：屏蔽层 360° 接地。"], "power": ["Cáp động lực tải nặng đi máng hở/đục lỗ, thông gió; cố định giãn cách ở đoạn cong và đứng.", "Power cables on open/perforated ventilated trays; space and clamp in bends and verticals.", "Leistungskabel auf offenen/gelochten Rinnen; in Bögen und senkrecht mit Abstand befestigen.", "动力电缆走开放/开孔桥架；弯曲和垂直段分隔固定。"], "tray": ["Chỉ dùng máng hở hoặc đục lỗ. Chồng cáp động lực lên cáp điều khiển chỉ khi không cản thông gió.", "Only open or perforated metal ducts; do not impair ventilation.", "Nur offene oder gelochte Metallkanäle; Belüftung nicht beeinträchtigen.", "仅使用开放或开孔金属桥架，不得妨碍通风。"], "rail": ["Đo khổ tại nhiều điểm, hai bên phải đồng bộ.", "Measure width at several points; both sides must agree.", "Breite an mehreren Stellen messen; beide Seiten gleich.", "多点测量门幅，两侧须一致。"], "seal": ["Kiểm tra khe hở gioăng để tránh thất thoát nhiệt.", "Check seal gaps to avoid heat loss.", "Dichtspalte prüfen (Wärmeverlust).", "检查密封缝隙，防止热损失。"], "fanw": ["Quay tay kiểm tra không cạ trước khi cấp điện.", "Turn by hand to confirm no rubbing before power.", "Vor Einschalten von Hand drehen (kein Schleifen).", "通电前手动盘车确认无刮碰。"]}, "sheets": {}, "boxes": [{"id": "CAB-0", "x": 1000, "y": 3600, "w": 800, "d": 600, "h": 2100, "z": 0, "k": "cab"}, {"id": "CAB-1", "x": 1900, "y": 3600, "w": 800, "d": 600, "h": 2100, "z": 0, "k": "cab"}, {"id": "CAB-2", "x": 2800, "y": 3600, "w": 800, "d": 600, "h": 2100, "z": 0, "k": "cab"}, {"id": "CAB-3", "x": 3700, "y": 3600, "w": 800, "d": 600, "h": 2100, "z": 0, "k": "cab"}, {"id": "CAB-4", "x": 4600, "y": 3600, "w": 800, "d": 600, "h": 2100, "z": 0, "k": "cab"}, {"id": "CAB-5", "x": 5500, "y": 3600, "w": 800, "d": 600, "h": 2100, "z": 0, "k": "cab"}, {"id": "CAB-6", "x": 6400, "y": 3600, "w": 800, "d": 600, "h": 2100, "z": 0, "k": "cab"}, {"id": "CAB-7", "x": 7300, "y": 3600, "w": 800, "d": 600, "h": 2100, "z": 0, "k": "cab"}], "len": 20320};const I18N={"dash": ["Tổng quan", "Dashboard", "Übersicht", "总览"], "list": ["Checklist", "Checklist", "Checkliste", "检查清单"], "v2d": ["Mặt bằng 2D", "2D layout", "2D-Plan", "2D 布局"], "v3d": ["Mô hình 3D", "3D model", "3D-Modell", "3D 模型"], "draw": ["Bản vẽ tham khảo", "Reference drawing", "Referenzzeichnung", "参考图纸"], "mat": ["Tổng hợp", "Summary", "Summe", "汇总"], "sync": ["Dữ liệu và đồng bộ", "Data and sync", "Daten und Sync", "数据与同步"], "overall": ["Tiến độ lắp đặt", "Installation progress", "Montagefortschritt", "安装进度"], "done": ["Hoàn thành", "Complete", "Fertig", "已完成"], "wip": ["Đang làm", "In progress", "In Arbeit", "进行中"], "todo": ["Chưa bắt đầu", "Not started", "Offen", "未开始"], "iss": ["Có vấn đề", "Issue", "Problem", "有问题"], "skip": ["Thiếu bước trước đó", "Earlier step missing", "Früherer Schritt fehlt", "前序步骤缺失"], "nomat": ["Chưa nhận vật tư", "Not received", "Nicht geliefert", "未到货"], "byDisc": ["Theo nhóm công việc", "By discipline", "Nach Gewerk", "按专业"], "byZone": ["Theo vị trí", "By location", "Nach Ort", "按位置"], "byPhase": ["Khối lượng theo giai đoạn", "Work by phase", "Arbeit je Phase", "各阶段工作量"], "attention": ["Cần lưu ý", "Needs attention", "Zu beachten", "需要注意"], "nothing": ["Chưa có mục nào cần lưu ý.", "Nothing needs attention.", "Keine offenen Hinweise.", "暂无需要注意的项目。"], "all": ["Tất cả", "All", "Alle", "全部"], "open": ["Chưa xong", "Not finished", "Nicht fertig", "未完成"], "search": ["Tìm mã, tên, tủ, ghi chú…", "Search tag, name, cabinet, note…", "Suche Kennzeichen, Name, Notiz…", "搜索代号、名称、备注…"], "groupBy": ["Nhóm theo", "Group by", "Gruppieren", "分组"], "disc": ["Nhóm công việc", "Discipline", "Gewerk", "专业"], "zone": ["Vị trí", "Location", "Ort", "位置"], "sys": ["Nhóm chức năng (=)", "Function group (=)", "Funktionsgruppe (=)", "功能组 (=)"], "items": ["mục", "items", "Positionen", "项"], "steps": ["bước", "steps", "Schritte", "步"], "IN": ["Đầu vào", "Inlet", "Einlauf", "进布端"], "OUT": ["Đầu ra", "Outlet", "Auslauf", "出布端"], "CAB": ["Khu tủ điện", "Cabinet area", "Schaltschrankbereich", "电柜区"], "chamber": ["Buồng", "Chamber", "Kammer", "烘箱"], "checks": ["Cần kiểm tra thêm", "Additional checks", "Zusätzliche Prüfungen", "附加检查"], "note": ["Ghi chú", "Note", "Notiz", "备注"], "flag": ["Đánh dấu có vấn đề", "Flag as issue", "Als Problem markieren", "标记为问题"], "tpl": ["Mẫu – cần xác nhận", "Template – confirm", "Vorlage – prüfen", "模板项，需确认"], "approx": ["Vị trí gần đúng", "Approximate position", "Position ungefähr", "位置为近似值"], "qty": ["Số lượng", "Quantity", "Menge", "数量"], "got": ["Đã nhận", "Received", "Erhalten", "已到货"], "sheets": ["Trang bản vẽ điện", "Circuit diagram sheets", "Schaltplanblätter", "电路图页码"], "onDraw": ["Xem trên bản vẽ", "Show on drawing", "In Zeichnung zeigen", "在图纸上查看"], "on2d": ["Xem trên 2D", "Show in 2D", "In 2D zeigen", "在 2D 查看"], "related": ["Cáp / thiết bị liên quan", "Related cables / devices", "Zugehörige Kabel / Geräte", "相关电缆/设备"], "doAll": ["Tích tất cả", "Tick all", "Alle abhaken", "全部勾选"], "confirmAll": ["Xác nhận đã làm tất cả các bước của mục này?", "Confirm all steps of this item are done?", "Alle Schritte als erledigt bestätigen?", "确认本项所有步骤均已完成？"], "skipMsg": ["Có bước sau đã tích nhưng bước trước chưa làm.", "A later step is ticked while an earlier one is open.", "Späterer Schritt erledigt, früherer offen.", "后续步骤已勾选，但前序步骤未完成。"], "add": ["Thêm mục", "Add item", "Position hinzufügen", "添加项目"], "del": ["Xoá mục tự thêm", "Delete custom item", "Eigene Position löschen", "删除自定义项"], "delQ": ["Xoá mục này?", "Delete this item?", "Diese Position löschen?", "删除此项？"], "name": ["Tên", "Name", "Name", "名称"], "code": ["Mã", "Code", "Code", "代号"], "side": ["Hình chiếu cạnh", "Side view", "Seitenansicht", "侧视图"], "plan": ["Mặt bằng", "Plan view", "Draufsicht", "俯视图"], "fit": ["Vừa khung", "Fit", "Einpassen", "适应窗口"], "top": ["Trên", "Top", "Oben", "俯视"], "front": ["Cạnh", "Front", "Front", "正视"], "iso": ["Phối cảnh", "Perspective", "Perspektive", "透视"], "openOnly": ["Chỉ mục chưa xong", "Open items only", "Nur offene", "仅未完成"], "hint3d": ["Kéo để xoay · Shift+kéo để di chuyển · cuộn để phóng to · bấm điểm để mở", "Drag to rotate · Shift+drag to pan · wheel to zoom · click a point", "Ziehen: drehen · Umschalt: verschieben · Rad: Zoom · Punkt anklicken", "拖动旋转 · Shift 拖动平移 · 滚轮缩放 · 点击查看"], "hint2d": ["Kéo để di chuyển · cuộn để phóng to · bấm điểm để mở", "Drag to pan · wheel to zoom · click a point", "Ziehen: verschieben · Rad: Zoom · Punkt anklicken", "拖动平移 · 滚轮缩放 · 点击查看"], "who": ["Tên kỹ sư", "Engineer name", "Name Techniker", "工程师姓名"], "export": ["Xuất máy đang mở (JSON)", "Export this machine (JSON)", "Diese Maschine exportieren (JSON)", "导出当前设备 (JSON)"], "import": ["Nhập và gộp (JSON)", "Import and merge (JSON)", "Importieren und zusammenführen", "导入并合并 (JSON)"], "csv": ["Xuất báo cáo CSV (Excel)", "Export CSV report (Excel)", "CSV-Bericht exportieren", "导出 CSV 报告"], "bom": ["Nhập vật tư từ CSV", "Import materials from CSV", "Material aus CSV importieren", "从 CSV 导入物料"], "bomFmt": ["Cột: mã, tên, số lượng, đơn vị, khu vực (IN, C1…C10, OUT, CAB)", "Columns: code, name, quantity, unit, location (IN, C1…C10, OUT, CAB)", "Spalten: Code, Name, Menge, Einheit, Ort (IN, C1…C10, OUT, CAB)", "列：代号、名称、数量、单位、位置 (IN, C1…C10, OUT, CAB)"], "gh": ["Đồng bộ qua GitHub", "Sync via GitHub", "Synchronisation über GitHub", "通过 GitHub 同步"], "ghDo": ["Đồng bộ ngay", "Sync now", "Jetzt synchronisieren", "立即同步"], "ghNote": ["Dùng repo riêng tư và fine-grained token chỉ cấp quyền Contents cho repo đó. Token chỉ lưu trên trình duyệt này.", "Use a private repository and a fine-grained token with Contents access to it only. The token is stored in this browser only.", "Privates Repository und Fine-grained Token nur mit Contents-Recht verwenden. Token bleibt in diesem Browser.", "请使用私有仓库，以及仅授予该仓库 Contents 权限的细粒度令牌。令牌仅保存在本浏览器。"], "ok": ["Đã xong", "Done", "Erledigt", "完成"], "err": ["Lỗi", "Error", "Fehler", "错误"], "saveErr": ["Trình duyệt không lưu được dữ liệu. Hãy xuất JSON thường xuyên.", "The browser cannot save data. Export JSON often.", "Browser kann nicht speichern. Oft JSON exportieren.", "浏览器无法保存数据，请经常导出 JSON。"], "total": ["Tổng", "Total", "Gesamt", "合计"], "material": ["Vật tư / loại", "Material / type", "Material / Typ", "物料/类型"], "art": ["Mã hàng", "Article no.", "Artikelnr.", "料号"], "theme": ["Sáng / tối", "Light / dark", "Hell / Dunkel", "明/暗"], "more": ["Hiện thêm", "Show more", "Mehr anzeigen", "显示更多"], "mach": ["Máy / dự án", "Machines", "Maschinen", "设备/项目"], "pack": ["Packing list và QR", "Packing list and QR", "Packliste und QR", "装箱单与二维码"], "rep": ["Báo cáo và lịch sử", "Reports and history", "Berichte und Verlauf", "报告与历史"], "info": ["Thông tin khách hàng và máy", "Customer and machine data", "Kunden- und Maschinendaten", "客户与设备信息"], "customer": ["Khách hàng", "Customer", "Kunde", "客户"], "address": ["Địa chỉ lắp đặt", "Site address", "Aufstellort", "安装地址"], "contact": ["Người liên hệ", "Contact person", "Ansprechpartner", "联系人"], "serial": ["Số máy (serial)", "Serial number", "Seriennummer", "出厂编号"], "engineer": ["Kỹ sư phụ trách", "Responsible engineer", "Verantwortlicher Ingenieur", "负责工程师"], "start": ["Ngày bắt đầu", "Start date", "Beginn", "开工日期"], "target": ["Ngày dự kiến xong", "Target date", "Zieltermin", "计划完工日期"], "remark": ["Ghi chú máy", "Machine remark", "Bemerkung", "设备备注"], "series": ["Dòng máy", "Series", "Baureihe", "机型"], "chambers": ["buồng", "chambers", "Felder", "节烘箱"], "newMachine": ["Tạo máy mới", "New machine", "Neue Maschine", "新建设备"], "template": ["Mẫu", "Template", "Vorlage", "模板"], "tpl45": ["Bản vẽ DEMO (6500, 10 buồng)", "DEMO drawing set (6500, 10 chambers)", "Zeichnungssatz DEMO (6500, 10 Felder)", "DEMO 图纸 (6500, 10 节)"], "tplGen": ["Cấu hình theo dòng và số buồng", "Configure by series and chambers", "Nach Baureihe und Felderzahl", "按机型和节数配置"], "genWarn": ["Danh mục sinh ra là mẫu chung, giống nhau cho mọi dòng. Hãy đối chiếu và bổ sung bằng packing list của máy.", "The generated list is a generic template, the same for every series. Check it and complete it with the machine's packing list.", "Die erzeugte Liste ist eine allgemeine Vorlage, für alle Baureihen gleich. Prüfen und mit der Packliste ergänzen.", "生成的清单为通用模板，各机型相同。请核对并用装箱单补充。"], "create": ["Tạo máy", "Create", "Anlegen", "创建"], "saveTpl": ["Lưu thành mẫu", "Save as template", "Als Vorlage speichern", "另存为模板"], "tplName": ["Tên mẫu:", "Template name:", "Name der Vorlage:", "模板名称："], "delMachine": ["Xoá máy này", "Delete this machine", "Maschine löschen", "删除此设备"], "delMachineAsk": ["Gõ đúng mã máy để xoá vĩnh viễn:", "Type the machine code to delete it permanently:", "Maschinencode eingeben, um endgültig zu löschen:", "输入设备代号以永久删除："], "lastMachine": ["Phải còn ít nhất một máy.", "At least one machine must remain.", "Mindestens eine Maschine muss bleiben.", "至少保留一台设备。"], "o_padder": ["Padder", "Padder", "Foulard", "轧车"], "o_pinning": ["Overfeed, ghim kim", "Overfeed and pinning", "Voreilung/Nadelung", "超喂上针"], "o_cooling": ["Làm mát", "Cooling", "Kühlung", "冷却"], "o_delivery": ["Ra vải", "Delivery", "Auslauf", "出布"], "o_exhaust": ["Gió thải", "Exhaust", "Abluft", "排风"], "o_heatrec": ["Thu hồi nhiệt", "Heat recovery", "Wärmerückgewinnung", "热回收"], "o_weft": ["Chỉnh sợi ngang", "Weft straightener", "Schussrichter", "整纬"], "o_gas": ["Đốt gas", "Gas heating", "Gasbeheizung", "燃气加热"], "o_oil": ["Dầu tải nhiệt", "Thermal oil", "Thermoöl", "导热油"], "owner": ["Phụ trách", "Owner", "Zuständig", "责任人"], "crate": ["Kiện", "Crate", "Kiste", "箱"], "box": ["Hộp", "Box", "Karton", "盒"], "whoAsk": ["Nhập tên kỹ sư (ghi kèm mỗi lần tích):", "Enter your name (recorded with each tick):", "Name eingeben (wird bei jedem Haken gespeichert):", "请输入姓名（每次勾选都会记录）："], "lastDate": ["Ngày cập nhật", "Last update", "Letzte Änderung", "最后更新"], "stepLog": ["Chi tiết bước (ngày, người)", "Step detail (date, person)", "Schritte (Datum, Person)", "步骤明细（日期、人员）"], "unit": ["Đơn vị", "Unit", "Einheit", "单位"], "importPL": ["Nhập packing list (Excel/CSV)", "Import packing list (Excel/CSV)", "Packliste importieren (Excel/CSV)", "导入装箱单 (Excel/CSV)"], "pasteXl": ["Dán từ Excel", "Paste from Excel", "Aus Excel einfügen", "从 Excel 粘贴"], "pasteHint": ["Chép cả dòng tiêu đề trong Excel rồi dán vào đây", "Copy including the header row and paste here", "Mit Kopfzeile kopieren und hier einfügen", "连同表头复制后粘贴到此处"], "sample": ["Tải file mẫu", "Sample file", "Musterdatei", "下载样表"], "headerRow": ["Dòng tiêu đề", "Header row", "Kopfzeile", "表头行"], "matched": ["Gán vào mục có sẵn", "Assign to existing", "Vorhandene zuordnen", "关联已有项"], "newItem": ["Mục mới", "New item", "Neu", "新项目"], "doImport": ["Nhập", "Import", "Importieren", "导入"], "updated": ["cập nhật", "updated", "aktualisiert", "更新"], "scan": ["Quét hoặc gõ mã kiện/hộp rồi Enter", "Scan or type crate/box code, press Enter", "Code scannen oder eingeben, Enter", "扫描或输入箱/盒号后回车"], "camera": ["Quét bằng camera", "Scan with camera", "Mit Kamera scannen", "摄像头扫码"], "notFound": ["Không tìm thấy mã này", "Code not found", "Code nicht gefunden", "未找到该编码"], "rcvAll": ["Nhận đủ cả kiện/hộp", "Receive all", "Alles erhalten", "整箱收货"], "selAll": ["Chọn tất cả", "Select all", "Alle wählen", "全选"], "selFirst": ["Hãy chọn kiện/hộp cần in.", "Select crates or boxes first.", "Zuerst Kisten wählen.", "请先选择要打印的箱/盒。"], "printQR": ["In nhãn QR", "Print QR labels", "QR-Etiketten drucken", "打印二维码标签"], "sizeL": ["Nhãn kiện (95 × 52 mm)", "Crate label (95 × 52 mm)", "Kistenetikett (95 × 52 mm)", "箱标签 (95 × 52 mm)"], "sizeS": ["Nhãn hộp (63 × 34 mm)", "Box label (63 × 34 mm)", "Kartonetikett (63 × 34 mm)", "盒标签 (63 × 34 mm)"], "qrUrl": ["Địa chỉ web của phần mềm (để trống: QR chỉ chứa mã)", "Web address of this app (empty: QR holds the code only)", "Webadresse der App (leer: QR enthält nur den Code)", "本软件网址（留空：二维码仅含编码）"], "noPack": ["Chưa có kiện nào. Nhập packing list hoặc điền Kiện/Hộp trong từng mục.", "No crates yet. Import a packing list or fill Crate/Box on items.", "Noch keine Kisten. Packliste importieren oder je Position eintragen.", "暂无箱号。请导入装箱单或在项目中填写。"], "howTitle": ["Cách làm đề xuất", "Suggested routine", "Empfohlener Ablauf", "建议流程"], "how1": ["Nhập packing list có cột Kiện và Hộp trước khi hàng về.", "Import the packing list with Crate and Box columns before goods arrive.", "Packliste mit Kisten- und Kartonspalte vor Wareneingang importieren.", "到货前导入含箱号、盒号列的装箱单。"], "how2": ["Dán nhãn lớn ở hai mặt kiện, nhãn nhỏ trên từng hộp. Không dán QR lên từng bu lông: gom theo hộp.", "Large labels on two sides of each crate, small labels on each box. Group small parts by box.", "Große Etiketten an zwei Kistenseiten, kleine an jedem Karton. Kleinteile je Karton bündeln.", "箱体两面贴大标签，每盒贴小标签；小件按盒归组。"], "how3": ["Mở kiện: quét mã, tích từng dòng nhận được; thiếu hoặc hỏng thì bấm vào mã và đánh dấu vấn đề.", "Unpacking: scan, tick each received line; flag missing or damaged items.", "Beim Auspacken scannen, Zeilen abhaken; Fehlendes oder Schäden markieren.", "开箱时扫码逐行勾选；缺件或损坏请标记问题。"], "how4": ["Máy quét USB/Bluetooth gõ thẳng vào ô quét. Camera chỉ hiện trên trình duyệt hỗ trợ.", "USB/Bluetooth scanners type into the scan field. The camera button appears only in supporting browsers.", "USB-/Bluetooth-Scanner schreiben ins Scanfeld. Kamerataste nur bei unterstützten Browsern.", "USB/蓝牙扫码枪可直接输入扫码框。摄像头按钮仅在支持的浏览器显示。"], "how5": ["Cuối ngày xuất báo cáo và đồng bộ hoặc sao lưu.", "At day end export the report and sync or back up.", "Am Tagesende Bericht exportieren und synchronisieren oder sichern.", "每日结束时导出报告并同步或备份。"], "printBtn": ["In / lưu PDF", "Print / save PDF", "Drucken / PDF", "打印/存为 PDF"], "repTitle": ["Báo cáo lắp đặt", "Installation report", "Montagebericht", "安装报告"], "printed": ["Ngày lập", "Created", "Erstellt", "编制时间"], "period": ["Kỳ báo cáo", "Period", "Zeitraum", "报告周期"], "doneRange": ["Hoàn thành trong kỳ", "Completed in period", "Im Zeitraum fertig", "本期完成"], "notStarted": ["Số mục chưa bắt đầu", "Items not started", "Nicht begonnene Positionen", "未开始项目数"], "sign": ["Kỹ sư", "Engineer", "Ingenieur", "工程师"], "from": ["Từ", "From", "Von", "从"], "to": ["Đến", "To", "Bis", "到"], "today": ["Hôm nay", "Today", "Heute", "今天"], "printRep": ["Xem và in báo cáo", "View and print report", "Bericht anzeigen/drucken", "查看并打印报告"], "logCsv": ["Xuất nhật ký CSV", "Export log CSV", "Protokoll als CSV", "导出日志 CSV"], "daily": ["Nhật ký theo ngày", "Daily log", "Tagesprotokoll", "每日记录"], "versions": ["Phiên bản đã lưu", "Saved versions", "Gespeicherte Stände", "已保存版本"], "verName": ["Tên phiên bản", "Version name", "Name des Stands", "版本名称"], "saveVer": ["Lưu phiên bản", "Save version", "Stand speichern", "保存版本"], "auto": ["Tự lưu trong ngày", "Daily auto save", "Tägliche Sicherung", "每日自动保存"], "beforeRestore": ["Trước khi khôi phục", "Before restore", "Vor Wiederherstellung", "恢复前"], "restore": ["Khôi phục", "Restore", "Wiederherstellen", "恢复"], "restoreAsk": ["Đưa tiến độ về phiên bản này? Trạng thái hiện tại sẽ được lưu lại trước.", "Return progress to this version? The current state is saved first.", "Auf diesen Stand zurücksetzen? Der aktuelle wird vorher gesichert.", "恢复到此版本？当前状态会先保存。"], "noVer": ["Trình duyệt không hỗ trợ lưu phiên bản.", "This browser cannot store versions.", "Browser kann keine Stände speichern.", "浏览器无法保存版本。"], "backupAll": ["Sao lưu toàn bộ máy và mẫu", "Back up all machines and templates", "Alle Maschinen und Vorlagen sichern", "备份全部设备与模板"], "otherMachine": ["File trên GitHub thuộc máy khác. Đổi đường dẫn hoặc dùng Nhập và gộp.", "The GitHub file belongs to another machine. Change the path or use Import.", "Die GitHub-Datei gehört zu einer anderen Maschine. Pfad ändern oder Import nutzen.", "GitHub 上的文件属于另一台设备。请更改路径或使用导入。"], "nCh": ["Số buồng", "Chambers", "Felder", "烘箱节数"], "t_dash": ["Tổng quan", "Home", "Übersicht", "总览"], "t_list": ["Checklist", "Checklist", "Liste", "清单"], "t_map": ["Sơ đồ", "Layout", "Plan", "布局"], "t_goods": ["Vật tư", "Materials", "Material", "物料"], "t_more": ["Thêm", "More", "Mehr", "更多"], "filter": ["Lọc", "Filter", "Filter", "筛选"], "clear": ["Xoá lọc", "Clear", "Zurücksetzen", "清除"], "t_scan": ["Quét", "Scan", "Scannen", "扫码"], "sc_check": ["Tích lắp đặt", "Install check", "Montage abhaken", "安装打勾"], "sc_recv": ["Nhận vật tư", "Receive goods", "Wareneingang", "收货"], "aim": ["Đưa mã QR vào khung", "Point at the QR code", "QR-Code anvisieren", "对准二维码"], "keypad": ["Nhập số / mã", "Type number / tag", "Nummer eingeben", "输入编号"], "photo": ["Chụp ảnh mã", "Photo of code", "Code fotografieren", "拍照识别"], "camNo": ["Không mở được camera. Hãy nhập số hoặc chụp ảnh mã.", "Camera unavailable. Type the number or take a photo.", "Kamera nicht verfügbar. Nummer eingeben oder Foto machen.", "无法打开相机，请输入编号或拍照。"], "noQr": ["Không đọc được mã trong ảnh", "No code found in photo", "Kein Code im Foto", "照片中未识别到二维码"], "typeNo": ["6 số trên tem hoặc mã thiết bị", "6-digit label no. or tag", "6-stellige Nr. oder Kennzeichen", "标签6位号或设备代号"], "nextScan": ["Quét tiếp", "Scan next", "Nächster Scan", "继续扫描"], "markRcv": ["Đã nhận", "Mark received", "Als erhalten markieren", "确认收货"], "detail": ["Chi tiết", "Details", "Details", "详情"], "itemQR": ["In tem QR", "Print QR label", "QR-Etikett drucken", "打印二维码标签"], "lay_auto": ["Giao diện: Tự động", "Layout: Auto", "Ansicht: Auto", "界面：自动"], "lay_phone": ["Giao diện: Điện thoại", "Layout: Phone", "Ansicht: Handy", "界面：手机"], "lay_desk": ["Giao diện: Máy tính", "Layout: Desktop", "Ansicht: PC", "界面：电脑"], "multi": ["Chọn nhiều", "Select", "Auswählen", "多选"], "undo": ["Hoàn tác", "Undo", "Rückgängig", "撤销"], "tick": ["Tích", "Tick", "Abhaken", "打勾"], "nextStep": ["Bước tiếp theo", "Next step", "Nächster Schritt", "下一步"], "whoOk": ["Đã lưu tên. Bấm lại để tích.", "Name saved. Tap again to tick.", "Name gespeichert. Erneut tippen.", "姓名已保存，请再点一次。"], "camHttps": ["Camera trực tiếp chỉ chạy khi mở bằng địa chỉ https (không phải mở file). Dùng \"Chụp ảnh mã\" hoặc nhập số.", "Live camera needs an https address (not a local file). Use \"Photo of code\" or type the number.", "Live-Kamera braucht eine https-Adresse. Foto machen oder Nummer eingeben.", "实时相机需要 https 网址（不能直接打开文件）。请拍照或输入编号。"], "camDenied": ["Quyền camera đang bị chặn. Cho phép camera trong cài đặt trình duyệt rồi bấm thử lại.", "Camera permission is blocked. Allow it in browser settings, then retry.", "Kamerazugriff blockiert. In den Einstellungen erlauben.", "相机权限被拒绝，请在浏览器设置中允许后重试。"], "camRetry": ["Thử lại camera", "Retry camera", "Kamera erneut", "重试相机"]};const DRAWING="";</script>
+<script>/* QRCode for JavaScript (c) 2009 Kazuhiko Arase, MIT license: http://www.opensource.org/licenses/mit-license.php. 'QR Code' is a registered trademark of DENSO WAVE. */
+const QRLib=(()=>{const M={},C={};
+M['./QR8bitByte']=function(module,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+M['./QRBitBuffer']=function(module,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+M['./QRErrorCorrectLevel']=function(module,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+M['./QRMaskPattern']=function(module,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+M['./QRMath']=function(module,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+M['./QRMode']=function(module,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+M['./QRPolynomial']=function(module,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+M['./QRRSBlock']=function(module,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+M['./QRUtil']=function(module,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+M['./index']=function(module,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+const req=n=>{if(!C[n]){const m={exports:{}};C[n]=m;M[n](m,req)}return C[n].exports};return{QR:req('./index'),L:req('./QRErrorCorrectLevel'),RS:req('./QRRSBlock'),U:req('./QRUtil')}})();
+</script>
+<script>/* ---------- QR reader (own code, works without BarcodeDetector) ---------- */
+const QRRead=(()=>{
+const EXP=new Uint8Array(512),LOG=new Uint8Array(256);for(let i=0,x=1;i<255;i++){EXP[i]=EXP[i+255]=x;LOG[x]=i;x<<=1;if(x>255)x^=0x11d}
+const mul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0,div=(a,b)=>a?EXP[(LOG[a]+255-LOG[b])%255]:0;
+const ev=(p,x)=>p.reduceRight((y,c)=>mul(y,x)^c,0); /* p[0] = constant term */
+function rsFix(cw,ne){const n=cw.length,syn=[];let bad=false;for(let i=0;i<ne;i++){let s=0;for(const c of cw)s=mul(s,EXP[i])^c;syn.push(s);if(s)bad=true}
+ if(!bad)return true;let C=[1],B=[1],L=0,m=1,b=1;
+ for(let k=0;k<ne;k++){let d=syn[k];for(let i=1;i<=L;i++)d^=mul(C[i]||0,syn[k-i]);if(!d){m++;continue}const T=C.slice(),f=div(d,b);
+  for(let i=0;i<B.length;i++)C[i+m]=(C[i+m]||0)^mul(f,B[i]);for(let i=0;i<C.length;i++)C[i]=C[i]||0;if(2*L<=k){L=k+1-L;B=T;b=d;m=1}else m++}
+ if(L*2>ne)return false;const om=[];for(let i=0;i<ne;i++){let v=0;for(let j=0;j<=i;j++)v^=mul(C[j]||0,syn[i-j]);om.push(v)}
+ const dC=C.slice(1).map((c,i)=>i%2?0:c);let found=0;
+ for(let p=0;p<n;p++){const e=n-1-p,xi=EXP[(255-e%255)%255];if(ev(C,xi))continue;const den=ev(dC,xi);if(!den)return false;cw[p]^=mul(EXP[e%255],div(ev(om,xi),den));found++}
+ if(found!==L)return false;for(let i=0;i<ne;i++){let s=0;for(const c of cw)s=mul(s,EXP[i])^c;if(s)return false}return true}
+function binarize(d,w,h,bias){const g=new Uint8Array(w*h);for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=(d[j]*77+d[j+1]*150+d[j+2]*29)>>8;
+ const W=w+1,I=new Float64Array(W*(h+1));for(let y=0;y<h;y++){let s=0;for(let x=0;x<w;x++){s+=g[y*w+x];I[(y+1)*W+x+1]=I[y*W+x+1]+s}}
+ const r=Math.max(12,Math.round(Math.min(w,h)/bias)),o=new Uint8Array(w*h);
+ for(let y=0;y<h;y++){const a=Math.max(0,y-r),b=Math.min(h,y+r+1);for(let x=0;x<w;x++){const c=Math.max(0,x-r),e=Math.min(w,x+r+1),mean=(I[b*W+e]-I[a*W+e]-I[b*W+c]+I[a*W+c])/((b-a)*(e-c));o[y*w+x]=g[y*w+x]<mean-7?1:0}}return o}
+const ratio=c=>{const t=c[0]+c[1]+c[2]+c[3]+c[4];if(t<7)return false;const m=t/7,v=m*.7;return Math.abs(c[0]-m)<v&&Math.abs(c[1]-m)<v&&Math.abs(c[2]-3*m)<3*v&&Math.abs(c[3]-m)<v&&Math.abs(c[4]-m)<v};
+function cross(B,w,h,x,y,dx,dy){const px=(k)=>{const X=x+dx*k,Y=y+dy*k;return X<0||Y<0||X>=w||Y>=h?-1:B[Y*w+X]},c=[0,0,0,0,0];
+ let k=0;while(px(k)===1){c[2]++;k--}while(px(k)===0){c[1]++;k--}while(px(k)===1){c[0]++;k--}
+ k=1;while(px(k)===1){c[2]++;k++}const up=k;while(px(k)===0){c[3]++;k++}while(px(k)===1){c[4]++;k++}
+ if(!c[0]||!c[1]||!c[3]||!c[4]||!ratio(c))return null;const down=up-1;let u=0;while(px(-u-1)===1)u++;return{off:(down-u)/2,total:c[0]+c[1]+c[2]+c[3]+c[4]}}
+function finders(B,w,h){const F=[];for(let y=1;y<h;y+=2){const runs=[];let x=0;while(x<w){const v=B[y*w+x];let s=x;while(x<w&&B[y*w+x]===v)x++;runs.push([v,s,x-s])}
+ for(let i=0;i+4<runs.length;i++){if(!runs[i][0])continue;const c=[0,1,2,3,4].map(k=>runs[i+k][2]);if(!ratio(c))continue;
+  let cx=Math.floor(runs[i+2][1]+runs[i+2][2]/2);const V=cross(B,w,h,cx,y,0,1);if(!V)continue;const cy=Math.round(y+V.off),H=cross(B,w,h,cx,cy,1,0);if(!H)continue;
+  const X=cx+H.off,Y=y+V.off,ms=(H.total+V.total)/14;const f=F.find(f=>Math.abs(f.x-X)<f.ms*3&&Math.abs(f.y-Y)<f.ms*3);
+  if(f){f.x=(f.x*f.n+X)/(f.n+1);f.y=(f.y*f.n+Y)/(f.n+1);f.ms=(f.ms*f.n+ms)/(f.n+1);f.n++}else F.push({x:X,y:Y,ms,n:1})}}
+ return F.sort((a,b)=>b.n-a.n).slice(0,9)}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function triples(F){const out=[];for(let i=0;i<F.length;i++)for(let j=i+1;j<F.length;j++)for(let k=j+1;k<F.length;k++){const t=[F[i],F[j],F[k]];
+ const ms=t.map(f=>f.ms);if(Math.max(...ms)>Math.min(...ms)*1.7)continue;
+ const d=[[dist(t[1],t[2]),0],[dist(t[0],t[2]),1],[dist(t[0],t[1]),2]].sort((a,b)=>b[0]-a[0]),tl=t[d[0][1]];let[tr,bl]=t.filter(f=>f!==tl);
+ const a=dist(tl,tr),b=dist(tl,bl),c=d[0][0],score=Math.abs(a-b)/Math.max(a,b)+Math.abs(c*c-a*a-b*b)/(c*c);if(score>.6)continue;
+ if((tr.x-tl.x)*(bl.y-tl.y)-(tr.y-tl.y)*(bl.x-tl.x)<0)[tr,bl]=[bl,tr];out.push({tl,tr,bl,score})}
+ return out.sort((a,b)=>a.score-b.score).slice(0,4)}
+function homography(src,dst){const A=[];for(let i=0;i<4;i++){const[x,y]=src[i],[X,Y]=dst[i];A.push([x,y,1,0,0,0,-x*X,-y*X,X],[0,0,0,x,y,1,-x*Y,-y*Y,Y])}
+ for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];if(!A[c][c])return null;for(let r=0;r<8;r++)if(r!==c){const f=A[r][c]/A[c][c];for(let k=c;k<9;k++)A[r][k]-=f*A[c][k]}}
+ const m=A.map((r,i)=>r[8]/r[i]);return(x,y)=>{const z=m[6]*x+m[7]*y+1;return[(m[0]*x+m[1]*y+m[2])/z,(m[3]*x+m[4]*y+m[5])/z]}}
+/* alignment pattern near the predicted spot: 5x5 template match */
+function align(B,w,h,H,m){let best=null,bs=0;const R=5;
+ for(let dy=-R;dy<=R;dy+=.25)for(let dx=-R;dx<=R;dx+=.25){let s=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const[X,Y]=H(m+dx+i,m+dy+j),x=X|0,y=Y|0;if(x<0||y<0||x>=w||y>=h)continue;const want=Math.max(Math.abs(i),Math.abs(j))!==1?1:0;if(B[y*w+x]===want)s++}
+  s-=Math.hypot(dx,dy)*.05;if(s>bs){bs=s;best=[dx,dy]}}
+ return bs>=21?H(m+best[0],m+best[1]):null}
+const FORMATS=(()=>{const a=[];for(let d=0;d<32;d++){let r=d<<10;for(let i=14;i>=10;i--)if(r&(1<<i))r^=0x537<<(i-10);a.push(((d<<10)|r)^0x5412)}return a})();
+const bits=n=>{let c=0;while(n){c+=n&1;n>>>=1}return c};
+const MASK=[(r,c)=>(r+c)%2==0,r=>r%2==0,(r,c)=>c%3==0,(r,c)=>(r+c)%3==0,(r,c)=>((r>>1)+Math.floor(c/3))%2==0,(r,c)=>(r*c)%2+(r*c)%3==0,(r,c)=>((r*c)%2+(r*c)%3)%2==0,(r,c)=>((r*c)%3+(r+c)%2)%2==0];
+function decode(Q){const n=Q.length,v=(n-17)/4;
+ const read=list=>list.reduce((a,[r,c])=>(a<<1)|Q[r][c],0);
+ const f1=read([[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]]);
+ const f2=read([...[1,2,3,4,5,6,7].map(k=>[n-k,8]),...[8,7,6,5,4,3,2,1].map(k=>[8,n-k])]);
+ let bd=4,fmt=-1;FORMATS.forEach((f,d)=>{for(const x of[f1,f2]){const e=bits(f^x);if(e<bd){bd=e;fmt=d}}});if(fmt<0)return null;
+ const level=fmt>>3,mask=fmt&7;
+ const fn=Array.from({length:n},()=>new Uint8Array(n)),fill=(r,c,rh,cw)=>{for(let y=r;y<r+rh;y++)for(let x=c;x<c+cw;x++)if(y>=0&&x>=0&&y<n&&x<n)fn[y][x]=1};
+ fill(0,0,9,9);fill(0,n-8,9,8);fill(n-8,0,8,9);fill(6,0,1,n);fill(0,6,n,1);
+ const P=QRLib.U.getPatternPosition(v);for(const r of P)for(const c of P)if(!(r<9&&c<9||r<9&&c>n-10||r>n-10&&c<9))fill(r-2,c-2,5,5);
+ if(v>=7){fill(0,n-11,6,3);fill(n-11,0,3,6)}
+ const raw=[];let acc=0,nb=0,up=true;
+ for(let c=n-1;c>0;c-=2){if(c===6)c--;for(let k=0;k<n;k++){const r=up?n-1-k:k;for(const x of[c,c-1])if(!fn[r][x]){acc=(acc<<1)|(Q[r][x]^(MASK[mask](r,x)?1:0));if(++nb===8){raw.push(acc);acc=0;nb=0}}}up=!up}
+ const blocks=QRLib.RS.getRSBlocks(v,level),B=blocks.map(b=>({d:b.dataCount,t:b.totalCount,data:[],ec:[]}));let p=0;
+ const maxD=Math.max(...B.map(b=>b.d)),maxE=Math.max(...B.map(b=>b.t-b.d));
+ for(let i=0;i<maxD;i++)for(const b of B)if(i<b.d)b.data.push(raw[p++]);for(let i=0;i<maxE;i++)for(const b of B)if(i<b.t-b.d)b.ec.push(raw[p++]);
+ const data=[];for(const b of B){const cw=b.data.concat(b.ec);if(!rsFix(cw,b.t-b.d))return null;data.push(...cw.slice(0,b.d))}
+ let pos=0;const get=k=>{let x=0;for(let i=0;i<k;i++,pos++)x=(x<<1)|((data[pos>>3]>>(7-(pos&7)))&1);return x},bytes=[],A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+ while(pos+4<=data.length*8){const m=get(4);if(!m)break;
+  if(m===4){let k=get(v<10?8:16);while(k--)bytes.push(get(8))}
+  else if(m===2){let k=get(v<10?9:v<27?11:13);for(;k>1;k-=2){const x=get(11);bytes.push(A.charCodeAt(x/45|0),A.charCodeAt(x%45))}if(k)bytes.push(A.charCodeAt(get(6)))}
+  else if(m===1){let k=get(v<10?10:v<27?12:14),s='';for(;k>2;k-=3)s+=String(get(10)).padStart(3,'0');if(k)s+=String(get(k*3+1)).padStart(k,'0');for(const ch of s)bytes.push(ch.charCodeAt(0))}
+  else if(m===7)get(8);else return null}
+ return new TextDecoder().decode(new Uint8Array(bytes))}
+function sample(B,w,h,H,n){const Q=[];for(let r=0;r<n;r++){const row=new Uint8Array(n);for(let c=0;c<n;c++){const[X,Y]=H(c+.5,r+.5),x=X|0,y=Y|0;if(x<0||y<0||x>=w||y>=h)return null;row[c]=B[y*w+x]}Q.push(row)}return Q}
+function scan(img){const{data,width:w,height:h}=img;
+ for(const bias of[16,6]){const B=binarize(data,w,h,bias);
+  for(const{tl,tr,bl}of triples(finders(B,w,h))){const ms=(tl.ms+tr.ms+bl.ms)/3,est=((dist(tl,tr)+dist(tl,bl))/2/ms)+7,v0=Math.round((est-17)/4);
+   for(const v of[v0,v0-1,v0+1]){if(v<1||v>20)continue;const n=17+4*v,S=[[3.5,3.5],[n-3.5,3.5],[3.5,n-3.5]],D=[[tl.x,tl.y],[tr.x,tr.y],[bl.x,bl.y]];
+    const br=[tr.x+bl.x-tl.x,tr.y+bl.y-tl.y],H0=homography([...S,[n-3.5,n-3.5]],[...D,br]);if(!H0)continue;const tries=[H0];
+    if(v>1){const a=align(B,w,h,H0,n-6.5);if(a){const H1=homography([...S,[n-6.5,n-6.5]],[...D,a]);if(H1)tries.unshift(H1)}}
+    for(const H of tries){const Q=sample(B,w,h,H,n);if(!Q)continue;let s=null;try{s=decode(Q)||decode(Q[0].length&&Q.map((r,i)=>Uint8Array.from(r,(_,j)=>Q[j][i])))}catch(e){}if(s)return s}}}}
+ return null}
+return{scan}})();
+</script>
+<script>'use strict';
+const KEY='stenterDemo',$=s=>document.querySelector(s),LANGS=['vi','en','de','zh'];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+const jp=(s,d)=>{try{return JSON.parse(s)||d}catch(e){return d}};
+let S,WS;
+let U=Object.assign({lang:0,theme:'light',who:'',view:'dash',group:'disc',status:'all',disc:'',zone:'',q:'',gh:{repo:'',path:'progress.json',branch:'',token:''}},jp(store.get(KEY+'.ui'),{}));
+let sel=null,openGroups=new Set(),limit={},ALL=[],BY={};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=k=>(I18N[k]||[k])[U.lang]??k, tr=a=>Array.isArray(a)?a[U.lang]:a;
+const zn=z=>z&&z[0]==='C'&&z!=='CAB'?t('chamber')+' '+z.slice(1):t(z);
+let ZONES=[],NC=10,LEN=DATA.len,BOXES=DATA.boxes,M;
+function save(){if(!store.set(WSKEY,JSON.stringify(WS))&&!save.warned){save.warned=1;alert(t('saveErr'))}autoSnap()}
+const saveU=()=>store.set(KEY+'.ui',JSON.stringify(U));
+const rec=id=>S.items[id]||{};
+const isDone=(i,k)=>!!rec(i.id).s?.[k]?.[0];
+function info(i){const r=rec(i.id),n=i.st.filter(k=>isDone(i,k)).length;let last=-1;i.st.forEach((k,x)=>{if(isDone(i,k))last=x});
+ const skip=last>=0&&i.st.slice(0,last).some(k=>!isDone(i,k)),flag=!!r.f?.[0];
+ return{n,N:i.st.length,skip,flag,s:flag||skip?3:n===i.st.length?2:n?1:0,done:n===i.st.length}}
+const got=i=>rec(i.id).m?Math.max(0,+rec(i.id).m[0]||0):(isDone(i,'rcv')?i.q:0);
+function put(id,field,val,key){const r=S.items[id]||(S.items[id]={}),v=[val,Date.now(),U.who];logIt(id,field,val,key);if(key){(r[field]||(r[field]={}))[key]=v}else r[field]=v;save()}
+function setStep(i,k,on){if(on&&!needWho())return;put(i.id,'s',on?1:0,k);if(k==='rcv')put(i.id,'m',on?i.q:0)}
+const stats=list=>{let n=0,N=0,d=0;for(const i of list){const f=info(i);n+=f.n;N+=f.N;d+=f.done}return{n,N,d,c:list.length,p:N?n/N*100:0}};
+const bar=p=>`<div class="bar"><i style="width:${p.toFixed(1)}%"></i></div>`;
+const pct=p=>(p>0&&p<1?'<1':p>99&&p<100?'99':Math.round(p))+'%';
+const nameOf=i=>tr(i.n);
+function matches(i){const f=info(i);
+ if(U.disc&&i.d!==U.disc)return false;if(U.zone&&i.zn!==U.zone)return false;
+ const s=U.status;if(s==='open'&&f.done&&!f.flag)return false;if(s==='todo'&&f.n)return false;if(s==='wip'&&(!f.n||f.done))return false;if(s==='done'&&!f.done)return false;if(s==='iss'&&!f.flag)return false;if(s==='skip'&&!f.skip)return false;if(s==='nomat'&&got(i)>=i.q)return false;
+ if(U.q){const h=[i.tag,nameOf(i),i.note,pkOf(i).join(' '),rec(i.id).o?.[0],i.mat,i.art,i.fr,i.to,i.g,rec(i.id).n?.[0]].join(' ').toLowerCase();if(!U.q.toLowerCase().split(/\s+/).every(w=>h.includes(w)))return false}
+ return true}
+/* ---------- views ---------- */
+const V={};
+function go(view,f){if(view!==U.view)showF=false;if(f)Object.assign(U,{status:'all',disc:'',zone:'',q:''},f);U.view=view;saveU();render()}
+const ICON={dash:'M4 13h6V4H4zm10 7h6V11h-6zM4 20h6v-4H4zM14 4v4h6V4z',list:'M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5',map:'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',goods:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',more:'M5 12h.5M12 12h.5M19 12h.5'};
+const TABS={dash:['dash'],list:['list'],map:['v2d','v3d','draw'],goods:['pack','mat'],more:['mach','rep','sync']};
+const lastSub={};
+const tabOf=v=>Object.keys(TABS).find(k=>TABS[k].includes(v))||'dash';
+const subs=k=>TABS[k].filter(v=>v!=='draw'||M.def.base==='45T');
+function nav(){const cur=tabOf(U.view);
+ $('nav').innerHTML=`<h1>${esc(M.meta.code?.[0]||'—')}<small>${esc(M.meta.customer?.[0]||'Stenter checklist')}</small></h1>`+`<button data-scan class="scanbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/></svg><span>${t('t_scan')}</span></button>`+Object.keys(TABS).map(k=>`<button data-t="${k}" class="${cur===k?'on':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg><span>${t('t_'+k)}</span></button>`).join('');
+ $('nav').querySelector('[data-scan]').onclick=()=>{sel=null;drawer();openScan()};
+ $('nav').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=b.dataset.t;sel=null;drawer();go(k===cur?subs(k)[0]:lastSub[k]||subs(k)[0])})}
+function chrome(m){const k=tabOf(U.view);lastSub[k]=U.view;const L=subs(k);
+ const bar=document.createElement('div');bar.className='top';
+ bar.innerHTML=(L.length>1?`<div class="seg">${L.map(v=>`<button data-v="${v}" class="${v===U.view?'on':''}">${t(v)}</button>`).join('')}</div>`:'')+(k==='more'||k==='dash'?`<div class="prefs"><button id="lay">${t('lay_'+(U.layout||'auto'))}</button>${k==='more'?`<select id="lang" aria-label="language">${['Tiếng Việt','English','Deutsch','中文'].map((n,i)=>`<option value="${i}" ${i==U.lang?'selected':''}>${n}</option>`).join('')}</select><button id="th">${t('theme')}</button>`:''}</div>`:'');
+ if(!bar.innerHTML)return;m.prepend(bar);
+ bar.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+ if($('#lang'))$('#lang').onchange=e=>{U.lang=+e.target.value;saveU();render();drawer()};
+ if($('#lay'))$('#lay').onclick=cycleLayout;
+ if($('#th'))$('#th').onclick=()=>{U.theme=U.theme==='dark'?'light':'dark';saveU();render()}}
+function render(){document.documentElement.dataset.theme=U.theme;document.documentElement.lang=LANGS[U.lang];nav();const m=$('main');V.redraw=null;if(U.view==='draw'&&M.def.base!=='45T')U.view='dash';(V[U.view]||V.dash)(m);chrome(m);m.dataset.view=U.view}
+function refresh(){const y=$('main').scrollTop;if(['v2d','v3d','draw'].includes(U.view)){V.redraw&&V.redraw()}else{render();$('main').scrollTop=y}drawer()}
+V.dash=m=>{const A=stats(ALL),f=ALL.map(i=>[i,info(i)]);
+ const k=(v,l,s,col)=>`<div class="card kpi" data-s="${s}"><b style="color:var(--${col})">${v}</b><span>${l}</span></div>`;
+ const rows=(keys,flt,label,attr)=>keys.map(x=>{const s=stats(ALL.filter(i=>flt(i,x)));return s.c?`<div class="br" data-${attr}="${x}"><span>${esc(label(x))}</span>${bar(s.p)}<em>${s.d}/${s.c}</em></div>`:''}).join('');
+ const ph=DATA.phase.map((p,x)=>{let n=0,N=0;for(const i of ALL)for(const s of i.st)if(DATA.steps[s][0]===x){N++;n+=isDone(i,s)}return`<div class="br"><span>${x+1}. ${tr(p)}</span>${bar(N?n/N*100:0)}<em>${n}/${N}</em></div>`}).join('');
+ const att=f.filter(([,x])=>x.flag||x.skip).concat(f.filter(([i,x])=>!x.flag&&!x.skip&&!x.done&&x.n)).slice(0,12);
+ m.innerHTML=`<h2>${t('dash')}</h2>
+ <div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><h3>${t('overall')}</h3><b>${pct(A.p)} · ${A.n}/${A.N} ${t('steps')}</b></div>${bar(A.p)}</div>
+ <div class="kpis">${k(A.d+' / '+A.c,t('done'),'done','ok')}${k(f.filter(([,x])=>x.n&&!x.done).length,t('wip'),'wip','wip')}${k(f.filter(([,x])=>!x.n).length,t('todo'),'todo','mu')}${k(f.filter(([,x])=>x.flag).length,t('iss'),'iss','bad')}${k(f.filter(([,x])=>x.skip).length,t('skip'),'skip','bad')}${k(ALL.filter(i=>got(i)<i.q).length,t('nomat'),'nomat','tx')}</div>
+ <div class="dgrid"><div class="card"><h3>${t('attention')}</h3>${att.map(([i,x])=>`<div class="it" data-id="${esc(i.id)}" style="grid-template-columns:12px 120px 1fr"><i class="dot s${x.s}"></i><b>${esc(i.tag)}</b><span>${esc(x.flag?rec(i.id).n?.[0]||t('iss'):x.skip?t('skip'):nameOf(i)+' · '+x.n+'/'+x.N)}</span></div>`).join('')||`<p style="color:var(--mu)">${t('nothing')}</p>`}</div><div class="card"><h3>${t('byDisc')}</h3>${rows(Object.keys(DATA.disc),(i,x)=>i.d===x,x=>tr(DATA.disc[x]),'d')}</div>
+ <details class="card fold" ${isPhone()?'':'open'}><summary>${t('byZone')}</summary>${rows(ZONES,(i,x)=>i.zn===x,zn,'z')}</details>
+ <details class="card fold" ${isPhone()?'':'open'}><summary>${t('byPhase')}</summary>${ph}</details></div>`;
+ m.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>go('list',{status:e.dataset.s}));
+ m.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>go('list',{disc:e.dataset.d}));
+ m.querySelectorAll('[data-z]').forEach(e=>e.onclick=()=>go('list',{zone:e.dataset.z,group:'disc'}));
+ bindItems(m)};
+function bindItems(el){el.querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>pick(e.dataset.id))}
+const opt=(v,cur,l)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`;
+let showF=false;
+const nFilter=()=>[U.status!=='all',U.disc,U.zone].filter(Boolean).length;
+function filterTools(){return `<input type="search" id="q" placeholder="${t('search')}" value="${esc(U.q)}"><button id="fb" class="${showF||nFilter()?'on':''}">${t('filter')}${nFilter()?' ('+nFilter()+')':''}</button><div class="filters" ${showF?'':'hidden'}>
+ <select id="fs">${['all','open','todo','wip','done','iss','skip','nomat'].map(s=>opt(s,U.status,t(s))).join('')}</select>
+ <select id="fd">${opt('',U.disc,t('disc')+': '+t('all'))}${Object.keys(DATA.disc).map(d=>opt(d,U.disc,tr(DATA.disc[d]))).join('')}</select>
+ <select id="fz">${opt('',U.zone,t('zone')+': '+t('all'))}${ZONES.map(z=>opt(z,U.zone,zn(z))).join('')}</select><button id="fc">${t('clear')}</button></div>`}
+function bindFilters(cb){const box=$('.filters'),fb=$('#fb');
+ const label=()=>{fb.textContent=t('filter')+(nFilter()?' ('+nFilter()+')':'');fb.classList.toggle('on',!!(showF||nFilter()))};
+ fb.onclick=()=>{showF=!showF;box.hidden=!showF;label()};$('#fc').onclick=()=>{Object.assign(U,{status:'all',disc:'',zone:'',q:''});saveU();limit={};render()};
+ const done=cb;cb=()=>{label();done()};const f=(id,k,ev)=>{const e=$(id);if(e)e[ev]=()=>{U[k]=e.value;saveU();limit={};cb()}};f('#q','q','oninput');f('#fs','status','onchange');f('#fd','disc','onchange');f('#fz','zone','onchange')}
+V.list=m=>{m.innerHTML=`<h2>${t('list')}</h2><div class="tools">${filterTools()}<button id="msel">${t('multi')}</button><button id="add" title="${t('add')}">+</button><button id="iqa" title="${t('itemQR')}">QR</button></div><div id="addf"></div><div id="rows"></div><div id="bulk"></div>`;
+ bindFilters(rows);$('.filters').insertAdjacentHTML('afterbegin',`<select id="fg">${['disc','zone','sys'].map(g=>opt(g,U.group,t('groupBy')+': '+t(g))).join('')}</select>`);$('#fg').onchange=e=>{U.group=e.target.value;saveU();rows()};$('#add').onclick=addForm;rows()};
+{const f=V.list;V.list=m=>{f(m);m.querySelector('#iqa').onclick=()=>printItemLabels(ALL.filter(matches));
+ const b=m.querySelector('#msel');b.classList.toggle('on',multi);b.onclick=()=>{multi=!multi;marked.clear();render()}}}
+function rows(){const L=ALL.filter(matches),G=new Map();
+ const key=i=>U.group==='zone'?i.zn:U.group==='sys'?(/^\d{3}$/.test(i.g)?'='+i.g:i.g):i.d;
+ for(const i of L){const k=key(i);(G.get(k)||G.set(k,[]).get(k)).push(i)}
+ let keys=[...G.keys()];keys=U.group==='zone'?ZONES.filter(z=>G.has(z)):U.group==='sys'?keys.sort():Object.keys(DATA.disc).filter(d=>G.has(d));
+ const label=k=>U.group==='zone'?zn(k):U.group==='disc'?tr(DATA.disc[k]):k+(DATA.sheets[k.slice(1)]?' · '+DATA.sheets[k.slice(1)][0][1]:'');
+ const auto=U.q||keys.length===1;
+ $('#rows').innerHTML=`<p style="color:var(--mu)">${L.length} ${t('items')}</p>`+keys.map(k=>{const a=G.get(k),s=stats(ALL.filter(i=>key(i)===k)),o=auto||openGroups.has(k),n=limit[k]||80;
+  return`<details class="grp" data-k="${esc(k)}" ${o?'open':''}><summary>${multi?`<input type="checkbox" data-gm="${esc(k)}" aria-label="${t('selAll')}" ${a.every(i=>marked.has(i.id))?'checked':''}>`:''}<b>${esc(label(k))}</b><span class="tag">${a.length}</span>${bar(s.p)}<em>${pct(s.p)}</em></summary>${o?a.slice(0,n).map(lrow).join('')+(a.length>n?`<button data-more="${esc(k)}" style="margin:8px 14px">${t('more')} (${a.length-n})</button>`:''):''}</details>`}).join('');
+ $('#rows').querySelectorAll('[data-gm]').forEach(c=>c.onclick=e=>{e.stopPropagation();const on=c.checked;(G.get(c.dataset.gm)||[]).forEach(i=>on?marked.add(i.id):marked.delete(i.id));setTimeout(rows)});
+ $('#rows').querySelectorAll('details').forEach(d=>d.querySelector('summary').onclick=e=>{e.preventDefault();const k=d.dataset.k;if(d.open&&!auto)openGroups.delete(k);else openGroups.add(k);rows()});
+ $('#rows').querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{limit[b.dataset.more]=(limit[b.dataset.more]||80)+200;rows()});
+ bindRows($('#rows'));bulkBar(L)}
+function row(i){const f=info(i);return`<div class="it row ${sel===i.id?'sel':''}" data-id="${esc(i.id)}"><i class="dot s${f.s}"></i><div><b>${esc(i.tag)}</b><span>${esc(nameOf(i))}</span><small>${esc(zn(i.zn))}${lastTs(i)?' · '+day(lastTs(i)):''}${i.src==='tpl'?' · '+t('tpl'):''}</small></div><em>${f.n}/${f.N}</em></div>`}
+/* ---------- quick tick, inline steps, multi select ---------- */
+let multi=false,bulkStep='next';const opened=new Set(),marked=new Set();
+function lrow(i){const f=info(i),o=opened.has(i.id),id=esc(i.id);
+ return`<div class="lit ${o?'open':''}" data-lid="${id}"><div class="lhead">
+ ${multi?`<label class="qk"><input type="checkbox" data-mk="${id}" ${marked.has(i.id)?'checked':''} aria-label="${t('multi')} ${esc(i.tag)}"></label>`:`<label class="qk"><input type="checkbox" data-qk="${id}" ${f.done?'checked':''} aria-label="${t('doAll')} ${esc(i.tag)}"></label>`}
+ <button class="lmain" data-tg="${id}" aria-expanded="${o}"><i class="dot s${f.s}"></i><span class="ltx"><b>${esc(i.tag)}</b> <span>${esc(nameOf(i))}</span><small>${esc(zn(i.zn))}${lastTs(i)?' · '+day(lastTs(i)):''}${i.src==='tpl'?' · '+t('tpl'):''}</small></span><em>${f.n}/${f.N}</em><u>${o?'▾':'▸'}</u></button></div>
+ ${o?`<div class="sub">${f.skip?`<div class="warn r">${t('skipMsg')}</div>`:''}${i.st.map(k=>{const v=rec(i.id).s?.[k];return`<label class="sstep"><input type="checkbox" data-st="${k}" data-of="${id}" ${isDone(i,k)?'checked':''}><span>${esc(tr(DATA.steps[k][1]))}${v&&v[0]?`<small>${esc(v[2]||'')} ${day(v[1])}</small>`:''}</span></label>`}).join('')}
+ ${i.h.map(h=>`<div class="warn">${esc(tr(DATA.hint[h]))}</div>`).join('')}
+ <div class="tools"><button data-sa="${id}">${t('doAll')}</button><button data-dt="${id}">${t('detail')} · ${t('note')}</button></div></div>`:''}</div>`}
+/* change many steps at once and keep what is needed to undo it */
+function batch(changes){const undo=[];for(const[i,k,on]of changes){if(isDone(i,k)===on)continue;if(k==='rcv')undo.push([i,'m',got(i)]);undo.push([i,k,isDone(i,k)]);setStep(i,k,on)}
+ const n=new Set(undo.map(u=>u[0].id)).size;build();render();drawer();
+ if(n)toast(`${t('updated')} ${n} ${t('items')}`,()=>{for(const[i,k,old]of undo.reverse())k==='m'?put(i.id,'m',old):put(i.id,'s',old?1:0,k);build();render();drawer()})}
+let toastTimer;
+function toast(msg,undo){let d=$('#toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');document.body.appendChild(d)}
+ d.innerHTML=`<span>${esc(msg)}</span>${undo?`<button>${t('undo')}</button>`:''}`;d.hidden=false;if(undo)d.querySelector('button').onclick=()=>{d.hidden=true;undo()};
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>d.hidden=true,7000)}
+function keepScroll(f){const m=$('main'),y=m.scrollTop;f();m.scrollTop=y}
+function bindRows(el){
+ el.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const id=b.dataset.tg;if(multi){marked.has(id)?marked.delete(id):marked.add(id)}else{opened.has(id)?opened.delete(id):opened.add(id)}keepScroll(rows)});
+ el.querySelectorAll('[data-mk]').forEach(c=>c.onchange=()=>{c.checked?marked.add(c.dataset.mk):marked.delete(c.dataset.mk);keepScroll(rows)});
+ el.querySelectorAll('[data-qk]').forEach(c=>{const i=BY[c.dataset.qk],f=info(i);c.indeterminate=f.n>0&&!f.done;
+  c.onchange=()=>{if(c.checked&&!needWho()){c.checked=false;return}batch(i.st.map(k=>[i,k,c.checked]))}});
+ el.querySelectorAll('[data-st]').forEach(c=>c.onchange=()=>{const i=BY[c.dataset.of];if(c.checked&&!needWho()){c.checked=false;return}setStep(i,c.dataset.st,c.checked);build();keepScroll(render);drawer()});
+ el.querySelectorAll('[data-sa]').forEach(b=>b.onclick=()=>{const i=BY[b.dataset.sa];if(needWho())batch(i.st.map(k=>[i,k,true]))});
+ el.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>pick(b.dataset.dt))}
+function bulkBar(L){const el=$('#bulk');if(!el)return;if(!multi){el.innerHTML='';return}
+ const sel_=()=>[...marked].map(id=>BY[id]).filter(Boolean),keys=Object.keys(DATA.steps).filter(k=>sel_().some(i=>i.st.includes(k)));
+ if(bulkStep!=='next'&&bulkStep!=='all'&&!keys.includes(bulkStep))bulkStep='next';
+ el.innerHTML=`<div class="bulk"><b>${marked.size} ${t('items')}</b><button id="ball">${t('selAll')} (${L.length})</button><button id="bnone">${t('clear')}</button>
+ <select id="bst" aria-label="${t('steps')}">${opt('next',bulkStep,t('nextStep'))}${keys.map(k=>opt(k,bulkStep,tr(DATA.steps[k][1]))).join('')}${opt('all',bulkStep,t('doAll'))}</select>
+ <button class="p" id="bgo" ${marked.size?'':'disabled'}>✓ ${t('tick')}</button><button id="bqr" ${marked.size?'':'disabled'}>${t('itemQR')}</button></div>`;
+ $('#ball').onclick=()=>{L.forEach(i=>marked.add(i.id));keepScroll(rows)};
+ $('#bnone').onclick=()=>{marked.clear();keepScroll(rows)};
+ $('#bst').onchange=e=>bulkStep=e.target.value;
+ $('#bqr').onclick=()=>printItemLabels(sel_());
+ $('#bgo').onclick=()=>{if(!needWho())return;const ch=[];for(const i of sel_()){if(bulkStep==='all')i.st.forEach(k=>ch.push([i,k,true]));else{const k=bulkStep==='next'?i.st.find(k=>!isDone(i,k)):i.st.includes(bulkStep)&&bulkStep;if(k)ch.push([i,k,true])}}batch(ch)}}
+function addForm(){$('#addf').innerHTML=`<div class="card tools"><input id="ac" placeholder="${t('code')}"><input id="an" placeholder="${t('name')}"><input id="aq" type="number" min="1" value="1" style="width:80px"><select id="ad">${Object.keys(DATA.disc).map(d=>opt(d,'MEC',tr(DATA.disc[d]))).join('')}</select><select id="az">${ZONES.map(z=>opt(z,U.zone||'IN',zn(z))).join('')}</select><button class="p" id="ok">${t('add')}</button></div>`;
+ $('#ok').onclick=()=>{const n=$('#an').value.trim();if(!n)return $('#an').focus();addCustom($('#ac').value.trim(),n,$('#aq').value,'pcs',$('#az').value,$('#ad').value);save();build();render()}}
+function addCustom(tag,n,q,u,z,d,extra={}){const id='U-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.custom[id]=[{tag:tag||id,n,q:Math.max(0.001,+q||1),u,zn:z,d,...extra},Date.now()];return id}
+/* ---------- drawer ---------- */
+function pick(id){sel=id;drawer();document.querySelectorAll('.it').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));V.redraw&&['v2d','v3d','draw'].includes(U.view)&&V.redraw()}
+let drawn=null,more=false;
+function drawer(){const d=$('#drawer'),i=sel&&BY[sel];d.classList.toggle('open',!!i);if(!i){drawn=null;return}const keep=drawn===i.id?d.scrollTop:0;if(drawn!==i.id)more=false;drawn=i.id;const f=info(i),r=rec(i.id);
+ const rel=ALL.filter(o=>o!==i&&(o.d==='CAB'&&(o.to===i.tag||o.fr===i.tag)||i.d==='CAB'&&(o.id===i.to||o.id===i.fr)||o.id==='INV-'+i.tag)).slice(0,25);
+ const sh=(DATA.sheets[i.g]||[]);
+ const when=v=>v&&v[0]?`<small>${esc(v[2]||'')} ${new Date(v[1]).toLocaleString(LANGS[U.lang])}</small>`:'';
+ d.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px"><h2 style="word-break:break-all">${esc(i.tag)}</h2><button id="x" aria-label="close">✕</button></div>
+ <div>${esc(nameOf(i))}</div><p><span class="tag">${esc(tr(DATA.disc[i.d]))}</span> <span class="tag">${esc(zn(i.zn))}</span> ${i.src==='tpl'?`<span class="tag">${t('tpl')}</span>`:''} ${i.ap&&i.src==='dwg'?`<span class="tag">${t('approx')}</span>`:''}</p>
+ ${i.mat?`<div>${esc(i.mat)}<br><small>${t('art')}: ${esc(i.art||'—')}</small></div>`:''}${i.note?`<div>${esc(i.note)}</div>`:''}
+ <p>${t('qty')}: <b>${i.q}</b> ${esc(i.u)} · ${t('got')}: <input id="got" type="number" min="0" value="${got(i)}" style="width:70px"></p>
+ <details id="mi" ${more?'open':''}><summary>${t('owner')} · ${t('crate')} · ${t('box')}</summary><div class="tools"><label class="f">${t('owner')}<input id="own" value="${esc(r.o?.[0]||'')}"></label><label class="f">${t('crate')}<input id="pk" style="width:80px" value="${esc(pkOf(i)[0])}"></label><label class="f">${t('box')}<input id="bx" style="width:80px" value="${esc(pkOf(i)[1])}"></label></div></details>
+ ${r.m?`<small>${t('got')}: ${esc(r.m[2]||'')} ${new Date(r.m[1]).toLocaleString(LANGS[U.lang])}</small>`:''}
+ ${f.skip?`<div class="warn r">${t('skipMsg')}</div>`:''}
+ <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:8px 0">${f.n}/${f.N} ${t('steps')}</h3><button id="all">${t('doAll')}</button></div>
+ ${i.st.map(k=>`<label class="step"><input type="checkbox" data-k="${k}" ${isDone(i,k)?'checked':''}><span>${esc(tr(DATA.steps[k][1]))}<small>${esc(tr(DATA.phase[DATA.steps[k][0]]))}</small>${when(r.s?.[k])}</span></label>`).join('')}
+ ${i.h.length?`<h3 style="margin-top:14px">${t('checks')}</h3>`+i.h.map(h=>`<div class="warn">${esc(tr(DATA.hint[h]))}</div>`).join(''):''}
+ <h3 style="margin-top:14px">${t('note')}</h3><textarea id="nt">${esc(r.n?.[0]||'')}</textarea>
+ <label class="step"><input type="checkbox" id="fl" ${f.flag?'checked':''}><span>${t('flag')}</span></label>
+ <div class="tools" style="margin-top:10px"><button id="g2">${t('on2d')}</button><button id="iq">${t('itemQR')}</button>${i.px?`<button id="gd">${t('onDraw')}</button>`:''}${i.src==='user'?`<button id="dl">${t('del')}</button>`:''}</div>
+ ${rel.length?`<h3>${t('related')}</h3>`+rel.map(o=>`<div class="it" data-id="${esc(o.id)}" style="grid-template-columns:12px 1fr 44px;padding:5px 0"><i class="dot s${info(o).s}"></i><b>${esc(o.tag)}</b><em>${info(o).n}/${info(o).N}</em></div>`).join(''):''}
+ ${sh.length?`<details><summary>${t('sheets')} (${sh.length})</summary>${sh.map(s=>`<div><small><b>${esc(s[0])}</b> ${esc(s[1])}</small></div>`).join('')}</details>`:''}`;
+ d.scrollTop=keep;$('#mi').ontoggle=e=>more=e.target.open;
+ $('#x').onclick=()=>{sel=null;refresh()};
+ $('#own').onchange=e=>put(i.id,'o',e.target.value.trim());
+ const pk=()=>put(i.id,'p',[cleanPk($('#pk').value),cleanPk($('#bx').value)]);$('#pk').onchange=pk;$('#bx').onchange=pk;
+ d.querySelectorAll('input[data-k]').forEach(c=>c.onchange=()=>{setStep(i,c.dataset.k,c.checked);refresh()});
+ $('#all').onclick=()=>{if(needWho()&&confirm(t('confirmAll'))){i.st.forEach(k=>{if(!isDone(i,k))setStep(i,k,true)});refresh()}};
+ $('#got').onchange=e=>{put(i.id,'m',Math.max(0,+e.target.value||0));refresh()};
+ $('#nt').oninput=e=>put(i.id,'n',e.target.value);
+ $('#fl').onchange=e=>{put(i.id,'f',e.target.checked?1:0);refresh()};
+ $('#iq').onclick=()=>printItemLabels([i]);
+ $('#g2').onclick=()=>{go('v2d',{});V.focus(i)};
+ if($('#gd'))$('#gd').onclick=()=>{go('draw',{});V.focus(i)};
+ if($('#dl'))$('#dl').onclick=()=>{if(confirm(t('delQ'))){S.custom[i.id]=[null,Date.now()];save();sel=null;build();refresh()}};
+ bindItems(d)}
+/* ---------- canvas views ---------- */
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue('--'+v).trim()}
+const COL=()=>[css('no'),css('wip'),css('ok'),css('bad')];
+function canvasView(m,title,extra,legendHint,draw,ctl){
+ m.innerHTML=`<h2>${t(title)}</h2><div class="tools">${filterTools()}${extra}</div><div class="cvw"><canvas></canvas><div class="tip"></div></div><div class="legend">${[['todo',0],['wip',1],['done',2],['iss',3]].map(([k,s])=>`<span><i class="dot s${s}"></i>${t(k)}${s===3?' / '+t('skip'):''}</span>`).join('')}<span>${t(legendHint)}</span></div>`;
+ const cv=m.querySelector('canvas'),tip=m.querySelector('.tip'),c=cv.getContext('2d');let pts=[],W=0,H=0;
+ const paint=()=>{if(!cv.isConnected)return;const r=cv.getBoundingClientRect(),k=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*k;cv.height=H*k;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);pts=[];draw(c,W,H,pts)};
+ const near=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=100;for(const p of pts){const d=(p.x-x)**2+(p.y-y)**2;if(d<=bd){bd=d;best=p}}return[best,x,y]};
+ const P=new Map();let moved=0,pinch=0;
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)moved=0;pinch=0};
+ cv.onpointermove=e=>{const o=P.get(e.pointerId);if(o){const dx=e.clientX-o[0],dy=e.clientY-o[1];P.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+   if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=cv.getBoundingClientRect();if(pinch)ctl.zoom(d/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top,W,H);pinch=d;moved=99}else ctl.drag(dx,dy,e.shiftKey||e.buttons===2);tip.style.display='none';paint();return}
+  const[p,x,y]=near(e);tip.style.display=p?'block':'none';if(p){const f=info(p.i);tip.textContent=`${p.i.tag} · ${nameOf(p.i)} · ${f.n}/${f.N}`;tip.style.left=Math.min(x+12,W-tip.offsetWidth-4)+'px';tip.style.top=(y+12)+'px'}};
+ cv.onpointerup=e=>{P.delete(e.pointerId);if(moved<6){const[p]=near(e);if(p)pick(p.i.id)}};cv.onpointercancel=e=>P.delete(e.pointerId);
+ cv.onwheel=e=>{e.preventDefault();const r=cv.getBoundingClientRect();ctl.zoom(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top,W,H);paint()};
+ cv.oncontextmenu=e=>e.preventDefault();
+ V.redraw=paint;bindFilters(paint);new ResizeObserver(paint).observe(cv);return paint}
+function marker(c,p,i,col){const f=info(i),s=sel===i.id;c.beginPath();c.arc(p.x,p.y,s?7:isPhone()?2.8:4.5,0,7);c.fillStyle=col[f.s];c.fill();if(s){c.lineWidth=2.5;c.strokeStyle=css('ac');c.stroke();c.fillStyle=css('tx');c.font='bold 12px system-ui';c.fillText(i.tag,p.x+10,p.y-8)}}
+const visible=()=>ALL.filter(matches).sort((a,b)=>(a.id===sel)-(b.id===sel));
+let v2={z:1,x:0,y:0,mode:'plan'};
+V.v2d=m=>{let sc=1,ox=0,oy=0,base=null;
+ const paint=canvasView(m,'v2d',`<button id="mp">${t('plan')}</button><button id="ms">${t('side')}</button><button id="ft">${t('fit')}</button>`,'hint2d',(c,W,H,pts)=>{
+  const side=v2.mode==='side',x0=-1000,x1=LEN+1500,y0=side?-300:-2200,y1=side?3500:4600;
+  const rot=!side&&H>W,ex=rot?y1-y0:x1-x0,ey=rot?x1-x0:y1-y0;base=Math.min(W/ex,H/ey);sc=base*v2.z;ox=(W-ex*base)/2+v2.x;oy=(H-ey*base)/2+v2.y;
+  const pos=(x,v)=>rot?[ox+(y1-v)*sc,oy+(x-x0)*sc]:[ox+(x-x0)*sc,side?oy+(y1-v)*sc:oy+(v-y0)*sc];
+  const rect=(x,v,w,h,fill,label)=>{const p=pos(x,v),q=pos(x+w,v+h),a=Math.min(p[0],q[0]),b=Math.min(p[1],q[1]),pw=Math.abs(q[0]-p[0]),ph=Math.abs(q[1]-p[1]);c.fillStyle=fill;c.strokeStyle=css('ln');c.lineWidth=1;c.fillRect(a,b,pw,ph);c.strokeRect(a,b,pw,ph);if(label&&Math.max(pw,ph)>24){c.fillStyle=css('mu');c.font='11px system-ui';c.textAlign='center';c.fillText(label,a+pw/2,rot?b+Math.min(13,ph):label.length<=3||/^K\d/.test(label)?b-5:b+13);c.textAlign='left'}};
+  const bg=css('bg'),hi=css('acs');
+  const zr=(z,x,w,l)=>rect(x,side?0:-1200,w,side?2600:2400,U.zone===z?hi:bg,l);
+  zr('IN',0,4040,t('IN'));for(let n=1;n<=NC;n++)zr('C'+n,4040+(n-1)*1180,1180,'K'+n);zr('OUT',4040+NC*1180,LEN-4040-NC*1180,t('OUT'));
+  for(const b of BOXES)rect(b.x,side?b.z:b.y-b.d/2,b.w,side?b.h:b.d,bg,b.id);
+  const col=COL(),used={};
+  for(const i of visible()){if(i.d==='CAB'&&!U.disc&&!U.q&&sel!==i.id)continue;const v=side?i.z:i.y,k=Math.round(i.x/90)+','+Math.round(v/90),n=used[k]=(used[k]||0)+1;
+   const a=(n-1)*2.4,r=n>1?5*Math.sqrt(n-1):0;const q=pos(i.x,v),p={x:q[0]+r*Math.cos(a),y:q[1]+r*Math.sin(a),i};pts.push(p);marker(c,p,i,col)}
+  $('#mp').classList.toggle('on',!side);$('#ms').classList.toggle('on',side)},
+  {drag:(dx,dy)=>{v2.x+=dx;v2.y+=dy},zoom:(f,mx,my,W,H)=>{const nz=Math.min(20,Math.max(.6,v2.z*f)),k=nz/v2.z,bx=ox-v2.x,by=oy-v2.y;v2.x=mx-(mx-ox)*k-bx;v2.y=my-(my-oy)*k-by;v2.z=nz}});
+ $('#mp').onclick=()=>{v2={z:1,x:0,y:0,mode:'plan'};paint()};$('#ms').onclick=()=>{v2={z:1,x:0,y:0,mode:'side'};paint()};$('#ft').onclick=()=>{v2.z=1;v2.x=v2.y=0;paint()};
+ V.focus=i=>{v2.z=3.5;v2.x=v2.y=0;paint();const r=m.querySelector('canvas').getBoundingClientRect(),side=v2.mode==='side',rot=!side&&r.height>r.width,y0=side?-300:-2200,y1=side?3500:4600;
+  const ex=rot?y1-y0:LEN+2500,ey=rot?LEN+2500:y1-y0,b=Math.min(r.width/ex,r.height/ey),s=b*3.5,v=side?i.z:i.y;
+  const px=rot?(y1-v)*s:(i.x+1000)*s,py=rot?(i.x+1000)*s:(side?y1-v:v-y0)*s;
+  v2.x=r.width/2-(r.width-ex*b)/2-px;v2.y=r.height/2-(r.height-ey*b)/2-py;paint()}};
+let v3={a:-.6,e:.55,z:1,px:0,py:0};
+V.v3d=m=>{const paint=canvasView(m,'v3d',`<button id="vi">${t('iso')}</button><button id="vt">${t('top')}</button><button id="vf">${t('front')}</button>`,'hint3d',(c,W,H,pts)=>{
+  const tall=H>W;if(v3.auto===undefined){v3.auto=1;if(tall){v3.a=-1.3;v3.e=.8}}
+  const ca=Math.cos(v3.a),sa=Math.sin(v3.a),ce=Math.cos(v3.e),se=Math.sin(v3.e),D=42000,S0=(tall?Math.min(W/11000,H/(LEN+2700)):Math.min(W/(LEN+2700),H/11000))*v3.z;
+  const pr=(x,y,z)=>{const X=x-LEN/2,Y=y-800,Z=z-1000,x1=X*ca-Y*sa,y1=X*sa+Y*ca,up=Z*ce-y1*se,depth=y1*ce+Z*se,k=D/(D-depth);return{x:W/2+x1*k*S0+v3.px,y:H/2-up*k*S0+v3.py,d:depth}};
+  const faces=[];const box=(x,y,z,w,d,h,fill,alpha,label)=>{const P=[];for(const dz of[0,h])for(const dy of[0,d])for(const dx of[0,w])P.push(pr(x+dx,y+dy,z+dz));
+   for(const f of[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]]){const q=f.map(n=>P[n]);faces.push({q,d:q.reduce((s,p)=>s+p.d,0)/4,fill,alpha})}
+   if(label)faces.push({label,p:pr(x+w/2,y+d/2,z+h),d:1e9})};
+  const base=css('no'),ac=css('ac');
+  const zc=z=>U.zone===z?ac:base;
+  box(0,-900,0,4040,1800,250,zc('IN'),.18,t('IN'));box(300,-800,250,900,1600,1100,zc('IN'),.1);box(2700,-800,250,1100,1600,1300,zc('IN'),.1);
+  for(let n=1;n<=NC;n++){const x=4040+(n-1)*1180;box(x+15,-1100,200,1150,2200,2100,zc('C'+n),U.zone==='C'+n?.2:.09,'K'+n);if(n===3||n===NC-2)box(x,-500,2300,1180,1000,700,base,.14)}
+  const xo=4040+NC*1180;box(xo,-900,0,LEN-xo,1800,250,zc('OUT'),.18,t('OUT'));box(xo+960,-800,250,1800,1600,1900,zc('OUT'),.1);
+  for(const b of BOXES)box(b.x,b.y-b.d/2,b.z,b.w,b.d,b.h,U.zone==='CAB'?ac:base,.25,b.k==='cab'?b.id:'');
+    faces.sort((a,b)=>a.d-b.d);
+  for(const f of faces){if(f.label){c.globalAlpha=1;c.fillStyle=css('mu');c.font='11px system-ui';c.textAlign='center';c.fillText(f.label,f.p.x,f.p.y-4);c.textAlign='left';continue}
+   c.beginPath();f.q.forEach((p,n)=>n?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.globalAlpha=f.alpha;c.fillStyle=f.fill;c.fill();c.globalAlpha=.45;c.strokeStyle=base;c.lineWidth=.7;c.stroke()}
+  c.globalAlpha=1;const col=COL(),L=visible().filter(i=>i.d!=='CAB'||U.disc||U.q||sel===i.id).map(i=>({i,p:pr(i.x,i.y,i.z)})).sort((a,b)=>(a.i.id===sel)-(b.i.id===sel)||a.p.d-b.p.d);
+  for(const{i,p}of L){const o={x:p.x,y:p.y,i};pts.push(o);marker(c,o,i,col)}},
+  {drag:(dx,dy,pan)=>{if(pan){v3.px+=dx;v3.py+=dy}else{v3.a+=dx*.006;v3.e=Math.max(0,Math.min(1.57,v3.e+dy*.006))}},zoom:f=>{v3.z=Math.max(.5,Math.min(12,v3.z*f))}});
+ const set=(a,e)=>{const r=m.querySelector('canvas').getBoundingClientRect();v3={a:a===-.6&&r.height>r.width?-1.3:a,e,z:1,px:0,py:0,auto:1};paint()};$('#vi').onclick=()=>set(-.6,.55);$('#vt').onclick=()=>set(0,1.57);$('#vf').onclick=()=>set(0,0)};
+let vd={z:1,x:0,y:0};const IMG=new Image();IMG.src='data:image/webp;base64,'+DRAWING;
+V.draw=m=>{const R=440/1630;let sc=1;
+ const paint=canvasView(m,'draw',`<button id="ft">${t('fit')}</button>`,'hint2d',(c,W,H,pts)=>{
+  sc=Math.min(W,H/R)*vd.z;const ox=vd.x,oy=vd.y;c.fillStyle='#fff';c.fillRect(ox,oy,sc,sc*R);if(IMG.complete)c.drawImage(IMG,ox,oy,sc,sc*R);
+  const col=COL();for(const i of visible()){if(!i.px)continue;for(const[u,v]of i.px){const p={x:ox+u*sc,y:oy+v*sc*R,i};pts.push(p);if(sel===i.id){c.beginPath();c.arc(p.x,p.y,22,0,7);c.strokeStyle=css('ac');c.lineWidth=3;c.stroke()}c.globalAlpha=sel===i.id?.9:.65;marker(c,p,i,col);c.globalAlpha=1}}},
+  {drag:(dx,dy)=>{vd.x+=dx;vd.y+=dy},zoom:(f,mx,my)=>{const nz=Math.max(.8,Math.min(25,vd.z*f)),k=nz/vd.z;vd.x=mx-(mx-vd.x)*k;vd.y=my-(my-vd.y)*k;vd.z=nz}});
+ IMG.onload=paint;$('#ft').onclick=()=>{vd={z:1,x:0,y:0};paint()};
+ V.focus=i=>{if(!i.px)return;const r=m.querySelector('canvas').getBoundingClientRect(),b=Math.min(r.width,r.height/R);vd.z=7;vd.x=r.width/2-i.px[0][0]*b*7;vd.y=r.height/2-i.px[0][1]*b*R*7;paint()}};
+/* ---------- materials ---------- */
+V.mat=m=>{const G=new Map();for(const i of ALL){const k=i.mat?i.mat+'|'+i.art:tr(i.n).replace(/ (khoang|\d+ 号).*$/,'')+'|';const key=i.d+'|'+k;const g=G.get(key)||G.set(key,{d:i.d,name:i.mat||(i.d==='CAB'?'':nameOf(i)),art:i.art||'',q:0,g:0,done:0,c:0,first:i}).get(key);g.q+=i.q;g.g+=Math.min(got(i),i.q);g.c++;g.done+=info(i).done}
+ const L=[...G.values()].sort((a,b)=>a.d.localeCompare(b.d)||b.q-a.q);
+ m.innerHTML=`<h2>${t('mat')}</h2><div class="tools"><button id="nm">${t('nomat')}</button></div><div class="card" style="overflow:auto"><table><tr><th>${t('disc')}</th><th>${t('material')}</th><th>${t('art')}</th><th>${t('qty')}</th><th>${t('got')}</th><th>${t('done')}</th></tr>${L.map(g=>`<tr><td>${esc(tr(DATA.disc[g.d]))}</td><td>${esc(g.name)}</td><td>${esc(g.art)}</td><td class="n">${g.q}</td><td class="n" style="color:var(--${g.g<g.q?'wip':'ok'})">${g.g}</td><td class="n">${g.done}/${g.c}</td></tr>`).join('')}</table></div>`;
+ $('#nm').onclick=()=>go('list',{status:'nomat'})};
+/* ---------- data & sync ---------- */
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function csvReport(){const q=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+ const L=[[t('code'),t('name'),t('disc'),t('zone'),t('qty'),t('got'),t('steps'),t('done'),t('iss'),t('skip'),t('open'),t('note'),t('owner'),t('crate'),t('box'),t('lastDate'),t('who'),t('stepLog')]];
+ for(const i of ALL){const f=info(i);L.push([i.tag,nameOf(i),tr(DATA.disc[i.d]),zn(i.zn),i.q,got(i),`${f.n}/${f.N}`,f.done?'x':'',f.flag?'x':'',f.skip?'x':'',i.st.filter(k=>!isDone(i,k)).map(k=>tr(DATA.steps[k][1])).join('; '),rec(i.id).n?.[0]||'',rec(i.id).o?.[0]||'',...pkOf(i),lastTs(i)?day(lastTs(i)):'',lastWho(i),i.st.filter(k=>isDone(i,k)).map(k=>{const v=rec(i.id).s[k];return `${tr(DATA.steps[k][1])} [${day(v[1])} ${v[2]||''}]`}).join('; ')])}
+ download(fileBase()+'-report.csv','﻿'+L.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')}
+function parseCSV(s){s=s.replace(/^﻿/,'');const d=(s.split('\n')[0].match(/;/g)||[]).length>(s.split('\n')[0].match(/,/g)||[]).length?';':',';const out=[];let row=[],c='',q=false;
+ for(let n=0;n<s.length;n++){const ch=s[n];if(q){if(ch==='"'){if(s[n+1]==='"'){c+='"';n++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===d){row.push(c);c=''}else if(ch==='\n'){row.push(c.replace(/\r$/,''));out.push(row);row=[];c=''}else c+=ch}
+ if(c||row.length){row.push(c);out.push(row)}return out}
+async function ghSync(retry){const g=U.gh;if(!/^[\w.-]+\/[\w.-]+$/.test(g.repo)||!g.token||!g.path)throw new Error('repo / token / path');
+ const url=`https://api.github.com/repos/${g.repo}/contents/${g.path.split('/').map(encodeURIComponent).join('/')}`,H={Authorization:'Bearer '+g.token,Accept:'application/vnd.github+json'};
+ const r=await fetch(url+(g.branch?'?ref='+encodeURIComponent(g.branch):''),{headers:H,cache:'no-store'});let sha;
+ if(r.ok){const j=await r.json();sha=j.sha;let b=j.content;if(!b){b=(await(await fetch(j.git_url,{headers:H})).json()).content}
+  mergeMachine(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)))))}else if(r.status!==404)throw new Error('GitHub '+r.status);
+ const bytes=new TextEncoder().encode(JSON.stringify(machineFile()));let bin='';for(let n=0;n<bytes.length;n+=8192)bin+=String.fromCharCode(...bytes.subarray(n,n+8192));
+ const w=await fetch(url,{method:'PUT',headers:H,body:JSON.stringify({message:'checklist progress '+(U.who||''),content:btoa(bin),sha,branch:g.branch||undefined})});
+ if(w.status===409||w.status===422){if(!retry)return ghSync(true)}if(!w.ok)throw new Error('GitHub '+w.status)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel){sel=null;refresh()}});
+addEventListener('storage',e=>{if(e.key===WSKEY){WS=jp(e.newValue,WS);openMachine(U.mid);refresh()}});
+
+/* ---------- live scanner + keypad ---------- */
+let SC=null;
+function openScan(mode){closeScan();
+ const el=document.createElement('div');el.id='scanner';
+ el.innerHTML=`<div class="sbar"><div class="seg">${['check','recv'].map(k=>`<button data-m="${k}">${t('sc_'+k)}</button>`).join('')}</div><button id="sx" aria-label="close">✕</button></div>
+ <div class="sview"><video autoplay playsinline muted></video><div class="aim"></div><p id="smsg">${t('aim')}</p></div>
+ <div id="sres" aria-live="polite"></div>
+ <div class="sbar"><button id="sretry" hidden>${t('camRetry')}</button><button id="skey">${t('keypad')}</button><label class="btn">${t('photo')}<input id="sphoto" type="file" accept="image/*" capture="environment" hidden></label></div>`;
+ document.body.appendChild(el);
+ SC={el,mode:mode||U.scanMode||'check',live:true,stream:null,cur:null,pad:false,q:'',last:'',lastAt:0,msg:''};
+ const q=s=>el.querySelector(s);
+ q('#sx').onclick=closeScan;
+ q('#sretry').onclick=()=>{q('#sretry').hidden=true;el.classList.remove('nocam');say(t('aim'));startCamera()};
+ el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{SC.mode=U.scanMode=b.dataset.m;saveU();scanPanel()});
+ q('#skey').onclick=()=>{SC.pad=!SC.pad;SC.cur=null;SC.q='';scanPanel()};
+ q('#sphoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const bmp=await loadImage(f);let s=null;for(const[max,crop]of[[1000,1],[1600,1],[640,1],[900,.7],[900,.45],[400,1]]){s=await decodeFrame(bmp,bmp.width,bmp.height,max,crop);if(s)break}s?onCode(s,true):say(t('noQr'))}catch(x){say(t('err')+': '+x.message)}};
+ scanPanel();startCamera()}
+function closeScan(){if(!SC)return;SC.live=false;SC.stream?.getTracks().forEach(x=>x.stop());SC.el.remove();SC=null;render();drawer()}
+async function loadImage(f){try{return await createImageBitmap(f)}catch(e){const url=URL.createObjectURL(f),img=new Image();img.src=url;await img.decode();URL.revokeObjectURL(url);return img}}
+function say(m){const e=SC&&SC.el.querySelector('#smsg');if(e)e.textContent=m}
+const cv=document.createElement('canvas');
+let detector=null;
+async function decodeFrame(src,w,h,max,crop=1){
+ if('BarcodeDetector'in window){try{detector=detector||new BarcodeDetector();const r=await detector.detect(src);if(r[0])return r[0].rawValue}catch(e){}}
+ /* crop<1: centre square at higher resolution, for small codes inside the aim frame */
+ const sw=crop<1?Math.min(w,h)*crop:w,sh=crop<1?sw:h,k=Math.min(1,max/Math.max(sw,sh));cv.width=Math.round(sw*k);cv.height=Math.round(sh*k);
+ const c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(src,(w-sw)/2,(h-sh)/2,sw,sh,0,0,cv.width,cv.height);
+ return QRRead.scan(c.getImageData(0,0,cv.width,cv.height))}
+function camError(e){const n=e&&e.name;
+ return t(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia?'camHttps':n==='NotAllowedError'||n==='SecurityError'?'camDenied':'camNo')+(n?' ('+n+')':'')}
+async function startCamera(){const me=SC,v=me.el.querySelector('video');
+ try{if(!navigator.mediaDevices?.getUserMedia)throw null;
+  const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+  if(!me.live){s.getTracks().forEach(x=>x.stop());return}me.stream=s;v.muted=true;v.srcObject=s;await v.play().catch(()=>{})}
+ catch(e){if(SC===me){me.el.classList.add('nocam');me.el.querySelector('#sretry').hidden=false;say(camError(e));if(!me.pad){me.pad=true;scanPanel()}}return}
+ let n=0;const plan=[[720,.7],[960,1],[900,.45],[1400,1]];
+ while(me.live){if(v.videoWidth&&!me.cur&&!me.pad){try{const[max,crop]=plan[n++%plan.length],s=await decodeFrame(v,v.videoWidth,v.videoHeight,max,crop);if(s&&me.live&&!me.cur&&!me.pad)onCode(s)}catch(e){}}await new Promise(f=>setTimeout(f,150))}}
+function onCode(s,force){if(!SC)return;if(!force&&s===SC.last&&Date.now()-SC.lastAt<4000)return;SC.last=s;SC.lastAt=Date.now();
+ const r=resolve(s);if(!r){say(t('notFound')+': '+String(s).slice(0,40));return}
+ navigator.vibrate?.(60);SC.cur=r;SC.pad=false;say(t('aim'));scanPanel()}
+function matchesFor(q){q=q.trim().toUpperCase();if(q.length<2)return[];const num=/^\d+$/.test(q),out=[];
+ for(const p of packages())if(num&&packNo(p).startsWith(q)||p.key.includes(q))out.push({pack:p});
+ for(const i of ALL)if(num&&itemNo(i).startsWith(q)||String(i.tag).toUpperCase().includes(q))out.push({item:i});
+ const exact=r=>r.item?itemNo(r.item)===q||String(r.item.tag).toUpperCase()===q:packNo(r.pack)===q||r.pack.key===q;
+ return out.sort((a,b)=>exact(b)-exact(a)).slice(0,6)}
+function scanPanel(){if(!SC)return;const el=SC.el.querySelector('#sres');
+ SC.el.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===SC.mode));
+ SC.el.classList.toggle('pad',SC.pad);
+ const next=()=>{SC.cur=null;SC.lastAt=Date.now();scanPanel()};
+ if(SC.pad){el.innerHTML=`<input id="sq" placeholder="${t('typeNo')}" value="${esc(SC.q)}" autocomplete="off" autocapitalize="characters"><div id="shits"></div>
+   <div class="keys">${['1','2','3','4','5','6','7','8','9','M','0','⌫','K','H','/','-'].map(k=>`<button data-key="${k}">${k}</button>`).join('')}</div>`;
+  const inp=el.querySelector('#sq'),hits=()=>{const L=matchesFor(SC.q);el.querySelector('#shits').innerHTML=L.map((r,n)=>`<button data-hit="${n}"><b>${esc(r.item?r.item.tag:r.pack.key)}</b> <span>${esc(r.item?nameOf(r.item):r.pack.items.length+' '+t('items'))}</span></button>`).join('')||(SC.q.length>1?`<small>${t('notFound')}</small>`:'');
+    el.querySelectorAll('[data-hit]').forEach(b=>b.onclick=()=>{SC.cur=L[+b.dataset.hit];SC.pad=false;scanPanel()})};
+  inp.oninput=()=>{SC.q=inp.value;hits()};
+  el.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{SC.q=b.dataset.key==='⌫'?SC.q.slice(0,-1):SC.q+b.dataset.key;inp.value=SC.q;hits()});
+  hits();return}
+ const r=SC.cur;if(!r){el.innerHTML='';return}
+ if(r.pack){const p=packages().find(x=>x.key===r.pack.key)||r.pack;
+  el.innerHTML=`<div class="shead"><b>${esc(p.key)}</b><span>${pkGot(p)}/${p.items.length} ${t('got')}</span></div>
+   <div class="slist">${p.items.map((i,n)=>`<label class="step"><input type="checkbox" data-r="${n}" ${got(i)>=i.q?'checked':''}><span>${esc(i.tag)}<small>${esc(nameOf(i))} · ${got(i)}/${i.q} ${esc(i.u)}</small></span></label>`).join('')}</div>
+   <div class="sbar"><button class="p" id="sall">${t('rcvAll')}</button><button id="snext">${t('nextScan')}</button></div>`;
+  el.querySelectorAll('[data-r]').forEach(c=>c.onchange=()=>{receive(p.items[+c.dataset.r],c.checked);scanPanel()});
+  el.querySelector('#sall').onclick=()=>{if(confirm(t('rcvAll')+' – '+p.key+' ('+p.items.length+')?')){p.items.forEach(i=>{if(got(i)<i.q)receive(i,true)});scanPanel()}};
+  el.querySelector('#snext').onclick=next;return}
+ const i=BY[r.item.id];if(!i){next();return}const f=info(i),todo=i.st.find(k=>!isDone(i,k)),recv=SC.mode==='recv';
+ el.innerHTML=`<div class="shead"><b>${esc(i.tag)}</b><span>${recv?got(i)+'/'+i.q+' '+esc(i.u):f.n+'/'+f.N}</span></div>
+  <div>${esc(nameOf(i))} · ${esc(zn(i.zn))}</div>
+  ${f.skip?`<div class="warn r">${t('skipMsg')}</div>`:''}
+  ${recv?`<button class="p big" id="sdo" ${got(i)>=i.q?'disabled':''}>${got(i)>=i.q?'✓ '+t('got'):t('markRcv')+' ('+i.q+' '+esc(i.u)+')'}</button>
+     <label class="f">${t('got')}<input id="sgot" type="number" min="0" value="${got(i)}"></label>`
+   :`${todo?`<button class="p big" id="sdo">✓ ${esc(tr(DATA.steps[todo][1]))}</button>`:`<div class="big ok">✓ ${t('done')}</div>`}
+     <div class="chips">${i.st.map(k=>`<button data-k="${k}" class="${isDone(i,k)?'on':''}" aria-pressed="${isDone(i,k)}">${isDone(i,k)?'✓ ':''}${esc(tr(DATA.steps[k][1]))}</button>`).join('')}</div>
+     ${i.h.length?`<div class="warn">${i.h.map(h=>esc(tr(DATA.hint[h]))).join('<br>')}</div>`:''}`}
+  <div class="sbar"><button id="sopen">${t('detail')}</button><button id="snext">${t('nextScan')}</button></div>`;
+ const d=el.querySelector('#sdo');if(d)d.onclick=()=>{recv?receive(i,true):setStep(i,todo,true);scanPanel()};
+ el.querySelectorAll('[data-k]').forEach(c=>c.onclick=()=>{setStep(i,c.dataset.k,!isDone(i,c.dataset.k));scanPanel()});
+ const g=el.querySelector('#sgot');if(g)g.onchange=()=>{put(i.id,'m',Math.max(0,+g.value||0));scanPanel()};
+ el.querySelector('#snext').onclick=next;
+ el.querySelector('#sopen').onclick=()=>{closeScan();go('list',{});pick(i.id)}}
+/* ---------- phone / desktop layout switch ---------- */
+const MQR=[];
+for(const r of document.styleSheets[0].cssRules)if(r.media&&/max-width:\s*900px/.test(r.media.mediaText))MQR.push([r,r.media.mediaText]);
+function isPhone(){return U.layout==='phone'||U.layout!=='desk'&&innerWidth<=900}
+function applyLayout(){const L=U.layout||'auto';for(const[r,m]of MQR)r.media.mediaText=L==='phone'?'screen':L==='desk'?'not all':m;
+ document.documentElement.classList.toggle('ph',L==='phone'&&innerWidth>900);
+ document.querySelector('meta[name=viewport]').content=L==='desk'&&Math.min(screen.width,screen.height)<900?'width=1100':'width=device-width,initial-scale=1'}
+function cycleLayout(){const o=['auto','phone','desk'];U.layout=o[(o.indexOf(U.layout||'auto')+1)%3];saveU();applyLayout();render();drawer()}
+
+/* ---------- workspace: machines, templates ---------- */
+const WSKEY='stenterDemoWS',SERIES=['6500','8500','828'];
+const OPTS=['padder','pinning','cooling','delivery','exhaust','heatrec','weft','gas','oil'];
+const obj=o=>o&&typeof o==='object'&&!Array.isArray(o),bad=k=>['__proto__','constructor','prototype'].includes(k);
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const emptyState=()=>({items:{},custom:{},log:{}});
+const day=ts=>{const d=new Date(ts),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+const cleanPk=s=>String(s||'').trim().toUpperCase().replace(/[^\p{L}\p{N}._-]+/gu,'-').slice(0,24);
+const cleanDef=d=>({base:'gen',series:SERIES.includes(d?.series)?d.series:'6500',chambers:Math.max(1,Math.min(16,Math.round(+d?.chambers)||8)),opts:Array.isArray(d?.opts)?d.opts.filter(o=>OPTS.includes(o)):['padder','pinning','cooling','delivery','exhaust','gas'],seed:obj(d?.seed)?d.seed:{}});
+function metaFrom(o){const m={},now=Date.now();for(const[k,v]of Object.entries(o))m[k]=[v,now];return m}
+function initWS(){WS=jp(store.get(WSKEY),null);
+ if(!obj(WS)||!obj(WS.machines)){const old=jp(store.get(KEY),null);const s=Object.assign(emptyState(),obj(old)?{items:old.items||{},custom:old.custom||{}}:{});
+  WS={v:2,tpl:{},machines:{demo:{def:cleanDef({base:'gen',series:'6500',chambers:10}),meta:metaFrom({code:'DEMO',customer:'Bản thử',series:'6500'}),state:s}}}}
+ WS.tpl=obj(WS.tpl)?WS.tpl:{}}
+function openMachine(id){if(!has(WS.machines,id))id=Object.keys(WS.machines)[0];U.mid=id;M=WS.machines[id];M.def=cleanDef(M.def);S=M.state=Object.assign(emptyState(),M.state);saveU();
+ NC=M.def.chambers;LEN=M.def.base==='45T'?DATA.len:4040+NC*1180+4480;
+ BOXES=M.def.base==='45T'?DATA.boxes:DATA.boxes.filter(b=>b.k!=='jb').map(b=>b.id==='P3'?{...b,x:LEN-600}:b);
+ ZONES=['IN',...Array.from({length:NC},(_,i)=>'C'+(i+1)),'OUT','CAB'];sel=null;openGroups=new Set();limit={};if(U.zone&&!ZONES.includes(U.zone))U.zone='';build()}
+function genericItems(def){const out=[],n=def.chambers,len=4040+n*1180+4480,on=o=>def.opts.includes(o);
+ const need={'IN-PADDER':'padder','IN-OVER':'pinning','OUT-COOL':'cooling','OUT-PLAIT':'delivery','EXH-DUCT':'exhaust','GAS-MAIN':'gas','GAS-PURGE':'gas'};
+ const tpl=DATA.items.filter(i=>i.src==='tpl');
+ const shiftOut=x=>x>=15840?x-15840+4040+n*1180:Math.min(x,4040+n*1180-300);
+ for(const i of tpl){if(/^K\d\d-/.test(i.id)||(need[i.id]&&!on(need[i.id])))continue;out.push({...i,x:shiftOut(i.x),zn:i.zn==='CAB'?'CAB':i.zn[0]==='C'?'C'+Math.min(n,+i.zn.slice(1)):i.zn,h:i.h.filter(h=>h!=='purge')})}
+ const ch=tpl.filter(i=>i.id.startsWith('K01-'));
+ const L4=(v,e,d,z)=>[v,e,d,z];
+ const mk=(id,d,nm,x,y,z,zone,st,q=1,h=[])=>out.push({id,d,tag:id,n:nm,x,y,z,zn:zone,st:st.split(' '),q,u:'set',h,g:'TPL',src:'tpl',ap:true});
+ for(let c=1;c<=n;c++){const p=String(c).padStart(2,'0'),x=4040+(c-1)*1180+590,z='C'+c;
+  for(const i of ch){if(i.id.endsWith('BURN')&&!on('gas'))continue;out.push({...i,id:i.id.replace('01',p),tag:i.tag.replace('01',p),n:i.n.map((s,k)=>k===3?s.replace('1 号',c+' 号'):s.replace(/1(?!\d)/,c)),x,zn:z})}
+  if(on('oil'))mk(`K${p}-HEX`,'PIP',L4(`Bộ trao đổi nhiệt dầu tải nhiệt buồng ${c}`,`Chamber ${c} thermal-oil heat exchanger`,`Kammer ${c}: Thermoöl-Wärmetauscher`,`${c} 号烘箱导热油换热器`),x,700,1900,z,'rcv dmg pos mnt pipe leak fn');
+  mk(`K${p}-FANM`,'ELE',L4(`Động cơ quạt tuần hoàn buồng ${c}`,`Chamber ${c} circulation fan motors`,`Kammer ${c}: Umluftventilatormotoren`,`${c} 号烘箱循环风机电机`),x,-1100,1600,z,'rcv dmg pos mnt wire pe meg rot',2);
+  mk(`K${p}-SENS`,'ELE',L4(`Cảm biến nhiệt độ và thiết bị điện buồng ${c}`,`Chamber ${c} temperature sensors and devices`,`Kammer ${c}: Temperaturfühler und Geräte`,`${c} 号烘箱温度传感器与电气元件`),x,-900,900,z,'rcv pos mnt wire io fn')}
+ for(const b of DATA.items.filter(i=>i.d==='PAN'&&i.g==='cab'))out.push({...b,src:'tpl',h:['cab']});
+ if(on('heatrec'))mk('HEAT-REC','PIP',L4('Bộ thu hồi nhiệt','Heat recovery unit','Wärmerückgewinnung','热回收装置'),len/2,0,3400,'C'+Math.ceil(n/2),'rcv dmg pos mnt pipe leak fn');
+ if(on('weft'))mk('IN-WEFT','MEC',L4('Máy chỉnh sợi ngang','Weft straightener','Schussrichter','整纬器'),2500,0,1500,'IN','rcv dmg pos mnt lvl wire fn');
+ return out}
+function build(){const def=M.def;let base=def.base==='45T'?DATA.items:genericItems(def);
+ const defs={...def.seed};for(const[id,v]of Object.entries(S.custom)){if(v&&v[0])defs[id]=v[0];else delete defs[id]}
+ const cu=Object.entries(defs).filter(([id,c])=>obj(c)&&!bad(id)).map(([id,c])=>{const z=ZONES.includes(c.zn)?c.zn:'IN';return{id,d:has(DATA.disc,c.d)?c.d:'MEC',tag:String(c.tag||id),n:String(c.n||''),zn:z,q:+c.q||1,u:String(c.u||''),pk:cleanPk(c.pk),bx:cleanPk(c.bx),st:c.pl?['rcv','dmg','pos','mnt','chk']:['rcv','pos','mnt','chk'],h:[],g:'USER',src:'user',x:zx(z),y:z==='CAB'?3600:0,z:600,ap:true}});
+ ALL=base.concat(cu);BY=Object.fromEntries(ALL.map(i=>[i.id,i]))}
+function newMachine(def,meta,state){const id=uid('m');WS.machines[id]={def:cleanDef(def),meta:metaFrom(meta),state:state||emptyState()};openMachine(id);save();return id}
+const fileBase=()=>(M.meta.code?.[0]||'stenter').replace(/[^\w-]+/g,'_');
+/* ---------- who / log ---------- */
+/* in-page name dialog: prompt() is blocked in many phone in-app browsers */
+function needWho(){if(U.who)return true;if(!$('#whobox')){const d=document.createElement('form');d.id='whobox';
+ d.innerHTML=`<div class="card"><label class="f">${t('whoAsk')}<input id="whoin" autocomplete="name" required></label><div class="tools"><button class="p">OK</button><button type="button" id="whox">✕</button></div></div>`;
+ document.body.appendChild(d);d.onsubmit=e=>{e.preventDefault();const n=$('#whoin').value.trim();if(!n)return;U.who=n;saveU();d.remove();toast(t('whoOk'))};$('#whox').onclick=()=>d.remove();$('#whoin').focus()}return false}
+function logIt(id,field,val,key){if(field==='n'||field==='o'&&!val)return;const ts=Date.now();S.log[ts+'-'+Math.random().toString(36).slice(2,5)]=[ts,U.who,id,key?field+':'+key:field,field==='p'?val.join('/'):val];
+ const k=Object.keys(S.log);if(k.length>4000)for(const x of k.sort().slice(0,k.length-4000))delete S.log[x]}
+const lastRec=i=>Object.values(rec(i.id).s||{}).reduce((a,v)=>!a||v[1]>a[1]?v:a,null);
+const lastTs=i=>lastRec(i)?.[1]||0,lastWho=i=>lastRec(i)?.[2]||'';
+const pkOf=i=>{const p=rec(i.id).p?.[0];return Array.isArray(p)?[cleanPk(p[0]),cleanPk(p[1])]:[i.pk||'',i.bx||'']};
+/* ---------- merge / files ---------- */
+function mergeState(L,R){if(!obj(R)||!obj(R.items))throw new Error('format');const newer=(a,b)=>Array.isArray(b)&&(!a||(+b[1]||0)>(+a[1]||0));
+ for(const[id,r]of Object.entries(R.items)){if(bad(id)||!obj(r))continue;const l=has(L.items,id)?L.items[id]:(L.items[id]={});
+  for(const f of['n','f','m','o','p'])if(newer(l[f],r[f]))l[f]=r[f];if(obj(r.s))for(const[k,v]of Object.entries(r.s)){if(bad(k))continue;l.s=l.s||{};if(newer(l.s[k],v))l.s[k]=v}}
+ for(const[id,v]of Object.entries(R.custom||{}))if(!bad(id)&&newer(L.custom[id],v))L.custom[id]=v;
+ for(const[id,v]of Object.entries(R.log||{}))if(!bad(id)&&Array.isArray(v))L.log[id]=v}
+const machineFile=()=>({type:'machine',id:U.mid,def:M.def,meta:M.meta,state:S});
+function mergeMachine(R,allowNew){
+ if(obj(R)&&obj(R.items)){mergeState(S,R)}/* version 1 progress.json */
+ else{if(!obj(R)||R.type!=='machine'||!obj(R.state)||typeof R.id!=='string'||bad(R.id))throw new Error('format');
+  if(R.id!==U.mid){if(!allowNew)throw new Error(t('otherMachine'));if(!has(WS.machines,R.id))WS.machines[R.id]={def:cleanDef(R.def),meta:{},state:emptyState()};openMachine(R.id)}
+  mergeState(S,R.state);for(const[k,v]of Object.entries(R.meta||{}))if(!bad(k)&&Array.isArray(v)&&(!M.meta[k]||v[1]>M.meta[k][1]))M.meta[k]=v}
+ save();build()}
+function importAny(R){if(obj(R)&&R.v===2&&obj(R.machines)){for(const[id,m]of Object.entries(R.machines)){if(bad(id)||!obj(m)||!obj(m.state))continue;openMachine(U.mid);mergeMachine({type:'machine',id,def:m.def,meta:m.meta,state:m.state},true)}
+  for(const[id,v]of Object.entries(R.tpl||{}))if(!bad(id)&&obj(v))WS.tpl[id]=v;save()}else mergeMachine(R,true)}
+function pickFile(accept,fn){const e=document.createElement('input');e.type='file';e.accept=accept;e.onchange=async()=>{try{await fn(e.files[0]);}catch(x){alert(t('err')+': '+x.message)}};e.click()}
+/* ---------- versions (IndexedDB) ---------- */
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('stenterSnap',1);r.onupgradeneeded=()=>r.result.createObjectStore('s',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function idbDo(mode,fn){const db=await idb();return new Promise((ok,no)=>{const tx=db.transaction('s',mode),q=fn(tx.objectStore('s'));tx.oncomplete=()=>ok(q.result);tx.onerror=()=>no(tx.error)})}
+function snapshot(name,auto){const s=stats(ALL),ts=Date.now();return idbDo('readwrite',o=>o.put({id:auto?`${U.mid}|auto|${day(ts)}`:uid(U.mid+'|'),mid:U.mid,ts,name,auto,who:U.who,p:s.p,d:s.d,c:s.c,state:JSON.parse(JSON.stringify(S))}))}
+let snapTimer;function autoSnap(){clearTimeout(snapTimer);const mid=U.mid;snapTimer=setTimeout(()=>{if(mid===U.mid)snapshot(t('auto'),true).catch(()=>{})},1500)}
+async function restore(v){await snapshot(t('beforeRestore'),false);const now=Date.now(),old=v.state;
+ for(const id of new Set([...Object.keys(S.items),...Object.keys(old.items)])){const cur=S.items[id]||{},o=old.items[id]||{},r={};
+  for(const f of['n','f','m','o','p']){if(o[f])r[f]=[o[f][0],now,o[f][2]];else if(cur[f])r[f]=[f==='p'?null:f==='n'||f==='o'?'':0,now,U.who]}
+  r.s={};for(const k of new Set([...Object.keys(cur.s||{}),...Object.keys(o.s||{})]))r.s[k]=o.s?.[k]?[o.s[k][0],now,o.s[k][2]]:[0,now,U.who];S.items[id]=r}
+ for(const id of Object.keys(S.custom))if(!old.custom[id])S.custom[id]=[null,now];for(const[id,x]of Object.entries(old.custom))S.custom[id]=[x[0],now];
+ save();build();render()}
+/* ---------- machines view ---------- */
+const MF=['code','customer','address','contact','serial','engineer','start','target','remark'];
+V.mach=m=>{const d=M.def,mv=k=>M.meta[k]?.[0]||'';
+ const cards=Object.entries(WS.machines).map(([id,x])=>`<button data-m="${esc(id)}" class="${id===U.mid?'on':''}" style="text-align:left"><b>${esc(x.meta.code?.[0]||'—')}</b><br><small>${esc(x.meta.customer?.[0]||'')} · ${esc(x.def.series)} · ${+x.def.chambers} ${t('chambers')}</small></button>`).join('');
+ const tpls=[['gen',t('tplGen')],...Object.entries(WS.tpl).map(([k,v])=>[k,'★ '+v.name])];
+ m.innerHTML=`<h2>${t('mach')}</h2><div class="tools">${cards}</div>
+ <div class="grid"><div class="card"><h3>${t('info')}</h3>${MF.map(k=>`<label class="f">${t(k)}<input data-meta="${k}" type="${k==='start'||k==='target'?'date':'text'}" value="${esc(mv(k))}"></label>`).join('')}<p><small>${t('series')}: ${esc(d.series)} · ${d.chambers} ${t('chambers')}</small></p>
+ <div class="tools"><button id="st">${t('saveTpl')}</button><button id="dm">${t('delMachine')}</button></div></div>
+ <div class="card"><h3>${t('newMachine')}</h3><label class="f">${t('code')}<input id="nc"></label><label class="f">${t('customer')}<input id="nu"></label>
+ <label class="f">${t('template')}<select id="nt">${tpls.map(([k,l])=>opt(k,'gen',l)).join('')}</select></label>
+ <div id="gen"><div class="tools"><label class="f">${t('series')}<select id="ns">${SERIES.map(s=>opt(s,'6500',s)).join('')}</select></label><label class="f">${t('nCh')}<input id="nn" type="number" min="1" max="16" value="8" style="width:90px"></label></div>
+ <div class="tools">${OPTS.map(o=>`<label><input type="checkbox" data-o="${o}" ${['heatrec','weft','oil'].includes(o)?'':'checked'}> ${t('o_'+o)}</label>`).join('')}</div><div class="warn">${t('genWarn')}</div></div>
+ <button class="p" id="mk">${t('create')}</button></div></div>`;
+ m.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{openMachine(b.dataset.m);render();drawer()});
+ m.querySelectorAll('[data-meta]').forEach(e=>e.onchange=()=>{M.meta[e.dataset.meta]=[e.value.trim(),Date.now()];save();nav()});
+ $('#nt').onchange=e=>$('#gen').style.display=e.target.value==='gen'?'':'none';
+ $('#mk').onclick=()=>{const code=$('#nc').value.trim();if(!code)return $('#nc').focus();const k=$('#nt').value,meta={code,customer:$('#nu').value.trim()};
+  const def=k==='t45'?{base:'45T',series:'6500'}:k==='gen'?{base:'gen',series:$('#ns').value,chambers:$('#nn').value,opts:[...m.querySelectorAll('[data-o]:checked')].map(e=>e.dataset.o)}:JSON.parse(JSON.stringify(WS.tpl[k].def));
+  meta.series=def.series;newMachine(def,meta);render();drawer()};
+ $('#st').onclick=()=>{const name=(prompt(t('tplName'),`${d.series} · ${d.chambers} ${t('chambers')}`)||'').trim();if(!name)return;
+  const seed={};for(const i of ALL)if(i.src==='user'){const p=pkOf(i);seed[i.id]={tag:i.tag,n:i.n,q:i.q,u:i.u,zn:i.zn,d:i.d,pk:p[0],bx:p[1],pl:i.st.includes('dmg')}}
+  WS.tpl[uid('t')]={name,def:{...d,seed}};save();render()};
+ $('#dm').onclick=()=>{if(Object.keys(WS.machines).length<2)return alert(t('lastMachine'));if(prompt(t('delMachineAsk'))!==mv('code'))return;delete WS.machines[U.mid];openMachine();save();render();drawer()}};
+/* ---------- xlsx / table import ---------- */
+async function unzip(buf){const v=new DataView(buf),u=new Uint8Array(buf),td=new TextDecoder();let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('xlsx');
+ const files={};let p=v.getUint32(e+16,true);for(let n=v.getUint16(e+10,true);n>0;n--){const method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true),name=td.decode(u.subarray(p+46,p+46+nl));
+  const start=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true),data=u.subarray(start,start+size);
+  files[name]=async()=>method===0?td.decode(data):await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();p+=46+nl+xl+cl}return files}
+async function readXlsx(file){if(file.size>20e6)throw new Error('> 20 MB');const z=await unzip(await file.arrayBuffer()),xml=async n=>new DOMParser().parseFromString(await z[n](),'application/xml'),tags=(d,n)=>[...d.getElementsByTagNameNS('*',n)];
+ const shared=z['xl/sharedStrings.xml']?tags(await xml('xl/sharedStrings.xml'),'si').map(si=>tags(si,'t').filter(x=>x.parentNode.localName!=='rPh').map(x=>x.textContent).join('')):[];
+ const rels=Object.fromEntries(tags(await xml('xl/_rels/workbook.xml.rels'),'Relationship').map(r=>[r.getAttribute('Id'),r.getAttribute('Target')])),sheets=[];
+ for(const s of tags(await xml('xl/workbook.xml'),'sheet')){const id=s.getAttribute('r:id'),path=rels[id].startsWith('/')?rels[id].slice(1):'xl/'+rels[id];if(!z[path])continue;const rows=[];
+  for(const r of tags(await xml(path),'row')){const row=[];for(const c of tags(r,'c')){let col=0;for(const ch of (c.getAttribute('r')||'').replace(/\d/g,''))col=col*26+ch.charCodeAt(0)-64;
+     const ty=c.getAttribute('t'),val=tags(c,'v')[0]?.textContent??'';const out=ty==='s'?shared[+val]:ty==='inlineStr'?tags(c,'t').map(x=>x.textContent).join(''):val;const at=col?col-1:row.length;if(at<200)row[at]=out}
+    rows.push(Array.from(row,x=>String(x??'').trim()))}
+  sheets.push({name:s.getAttribute('name'),rows:rows.filter(r=>r.some(Boolean))})}
+ return sheets}
+const FIELDS=['code','name','qty','unit','crate','box','zone','disc'];
+const ALIAS={code:/^(mã|code|part|art|item ?no|material ?no|artikel|teile|料号|物料编码|编号|代号)/i,name:/(tên|mô tả|description|name|bezeichnung|benennung|名称|品名|描述)/i,qty:/(số lượng|sl$|qty|quantity|menge|anzahl|数量)/i,unit:/(đơn vị|đvt|unit|einheit|单位)/i,crate:/(kiện|crate|case|package|pallet|kiste|collo|箱号|件号|包装号)/i,box:/(hộp|box|carton|karton|schachtel|盒)/i,zone:/(vị trí|khu vực|buồng|location|zone|position|ort|位置)/i,disc:/(nhóm|discipline|category|gewerk|专业|类别)/i};
+function guess(rows){let hr=0,best=0;for(let i=0;i<Math.min(15,rows.length);i++){const n=Object.values(ALIAS).filter(re=>rows[i].some(c=>re.test(c))).length;if(n>best){best=n;hr=i}}
+ const map={},used=new Set();for(const f of['crate','box','qty','unit','zone','disc','code','name']){const c=best?rows[hr].findIndex((x,n)=>!used.has(n)&&ALIAS[f].test(x)):-1;map[f]=c;if(c>=0)used.add(c)}return{hr:best?hr:-1,map}}
+function zoneOf(s){const v=String(s||'').trim().toUpperCase();if(ZONES.includes(v))return v;const n=v.match(/^(?:K|C|KHOANG|CHAMBER)\s*0?(\d+)$/);if(n&&+n[1]>=1&&+n[1]<=NC)return'C'+n[1];return''}
+const discOf=s=>Object.keys(DATA.disc).find(k=>k===String(s).toUpperCase()||DATA.disc[k].some(x=>x.toLowerCase()===String(s).trim().toLowerCase()))||'MEC';
+function planImport(rows,hr,map){const byTag=new Map(ALL.map(i=>[i.tag.toUpperCase(),i])),out=[],get=(r,f)=>map[f]>=0?String(r[map[f]]??'').trim():'';let crate='',box='';
+ for(const r of rows.slice(hr+1)){const code=get(r,'code'),name=get(r,'name'),c=cleanPk(get(r,'crate')),b=cleanPk(get(r,'box'));
+  if(c){if(c!==crate)box='';crate=c}if(b)box=b;if(!code&&!name)continue;
+  let q=get(r,'qty').replace(/\s/g,'');q=parseFloat(q.includes(',')&&!q.includes('.')?q.replace(',','.'):q.replace(/,/g,''));
+  out.push({code,name:name||code,q:q>0?q:1,unit:get(r,'unit')||'pcs',pk:crate,bx:box,zn:zoneOf(get(r,'zone')),d:discOf(get(r,'disc')),match:code?byTag.get(code.toUpperCase()):null})}
+ return out}
+function applyImport(list){let a=0,u=0;const done=new Set();
+ for(const x of list){const m=x.match;if(m&&!done.has(m.id)){done.add(m.id);put(m.id,'p',[x.pk,x.bx]);u++;continue}
+  /* same code + crate + box again updates the earlier imported row */
+  const same=ALL.find(i=>i.src==='user'&&!done.has(i.id)&&i.tag===(x.code||i.id)&&i.n===x.name&&i.pk===x.pk&&i.bx===x.bx);
+  const def={tag:x.code,n:x.name,q:x.q,u:x.unit,zn:x.zn||'IN',d:x.d,pk:x.pk,bx:x.bx,pl:true};
+  if(same){done.add(same.id);S.custom[same.id]=[{...def,tag:x.code||same.id},Date.now()];u++}else{done.add(addCustom(x.code,x.name,x.q,x.unit,x.zn||'IN',x.d,{pk:x.pk,bx:x.bx,pl:true}));a++}}
+ save();build();return{a,u}}
+/* ---------- packages and QR ---------- */
+function packages(){const G=new Map();for(const i of ALL){const[c,b]=pkOf(i);if(!c&&!b)continue;const add=(key,type)=>{(G.get(key)||G.set(key,{key,type,c,b:type==='box'?b:'',items:[]}).get(key)).items.push(i)};
+  if(c)add(c,'crate');if(b)add((c?c+'/':'')+b,'box')}return[...G.values()].sort((a,b)=>a.key.localeCompare(b.key,undefined,{numeric:true}))}
+const pkCode=p=>(M.meta.code?.[0]||'')+'|'+p.key;
+function qrFor(key){const u=(U.qrUrl||'').trim(),s=(M.meta.code?.[0]||'')+'|'+key;return u?u.split('#')[0]+'#p='+encodeURIComponent(s):s}
+const qrText=p=>qrFor(p.key);
+function qrSvg(text){const q=new QRLib.QR(-1,QRLib.L.M);q.addData(String.fromCharCode(...new TextEncoder().encode(text)));q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+4} ${r+4}h1v1h-1z`;
+ return`<svg viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+const pkGot=p=>p.items.filter(i=>got(i)>=i.q).length;
+let pkOpen='',picked=new Set(),draft=null;
+function shortNo(k){let h=2166136261;for(const c of k)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return String(100000+h%900000)}
+const itemNo=i=>shortNo('I:'+i.id),packNo=p=>shortNo('P:'+p.key);
+/* text from a QR, barcode or keyboard -> {item} | {pack} | null */
+function resolve(s){let v=String(s||'').trim();const h=v.indexOf('#p=');if(h>=0){try{v=decodeURIComponent(v.slice(h+3))}catch(e){return null}}
+ let key=v,code='';const bar2=v.indexOf('|');if(bar2>=0){code=v.slice(0,bar2);key=v.slice(bar2+1)}
+ if(code&&code!==(M.meta.code?.[0]||'')){const id=Object.keys(WS.machines).find(k=>WS.machines[k].meta.code?.[0]===code);if(!id)return null;openMachine(id);render()}
+ if(!key)return null;
+ if(key.startsWith('I:')){const id=key.slice(2),i=Object.prototype.hasOwnProperty.call(BY,id)&&BY[id];return i?{item:i}:null}
+ const U1=key.toUpperCase(),P=packages(),p=P.find(p=>p.key===U1);if(p)return{pack:p};
+ const i=ALL.find(i=>String(i.tag).toUpperCase()===U1)||ALL.find(i=>i.art&&String(i.art).toUpperCase()===U1);return i?{item:i}:null}
+function findScan(s){const r=resolve(s);if(!r)return false;if(r.pack){pkOpen=r.pack.key;go('pack')}else{go('list',{});pick(r.item.id)}return true}
+V.pack=m=>{const P=packages(),cur=P.find(p=>p.key===pkOpen);
+ m.innerHTML=`<h2>${t('pack')}</h2>
+ <div class="tools"><input id="scan" type="search" placeholder="${t('scan')}"><button id="cam">${t('camera')}</button><button class="p" id="pl">${t('importPL')}</button><button id="paste">${t('pasteXl')}</button><button id="sample">${t('sample')}</button></div>
+ <div id="imp"></div>
+ ${cur?`<div class="card" style="margin-bottom:12px"><div class="tools"><h3 style="margin:0">${esc(cur.key)}</h3><span class="tag">${pkGot(cur)}/${cur.items.length} ${t('got')}</span><button class="p" id="rcvall">${t('rcvAll')}</button><button id="close">✕</button></div>
+  ${cur.items.map(i=>`<div class="it" style="grid-template-columns:22px 140px 1fr 90px"><input type="checkbox" data-r="${esc(i.id)}" ${got(i)>=i.q?'checked':''}><b data-id="${esc(i.id)}">${esc(i.tag)}</b><span data-id="${esc(i.id)}">${esc(nameOf(i))}</span><em>${got(i)}/${i.q} ${esc(i.u)}</em></div>`).join('')}</div>`:''}
+ <div class="card"><div class="tools"><button id="allp">${t('selAll')}</button><button id="print">${t('printQR')} (${picked.size})</button><select id="size">${['L','S'].map(s=>opt(s,U.labelSize||'L',t('size'+s))).join('')}</select><input id="url" style="flex:1;min-width:220px" placeholder="${t('qrUrl')}" value="${esc(U.qrUrl||'')}"></div>
+ ${P.length?`<table><tr><th></th><th>${t('crate')} / ${t('box')}</th><th>${t('items')}</th><th>${t('got')}</th></tr>${P.map(p=>`<tr><td><input type="checkbox" data-p="${esc(p.key)}" ${picked.has(p.key)?'checked':''}></td><td><a href="#" data-open="${esc(p.key)}">${p.type==='box'?'└ ':''}${esc(p.key)}</a></td><td>${p.items.length}</td><td>${pkGot(p)}/${p.items.length}</td></tr>`).join('')}</table>`:`<p style="color:var(--mu)">${t('noPack')}</p>`}</div>
+ <div class="card" style="margin-top:12px"><h3>${t('howTitle')}</h3><ol>${[1,2,3,4,5].map(n=>`<li>${t('how'+n)}</li>`).join('')}</ol></div>`;
+ const sc=$('#scan');sc.onkeydown=e=>{if(e.key!=='Enter')return;if(!findScan(sc.value)){alert(t('notFound'));sc.select()}};
+ bindItems(m);
+ $('#pl').onclick=()=>pickFile('.xlsx,.xlsm,.csv,.tsv,.txt',async f=>{if(/\.xls[xm]$/i.test(f.name))draft={sheets:await readXlsx(f),n:0};else{const s=await f.text();draft={sheets:[{name:f.name,rows:s.split('\n')[0].includes('\t')?tsv(s):parseCSV(s)}],n:0}}importPanel()});
+ $('#paste').onclick=()=>{$('#imp').innerHTML=`<div class="card"><textarea id="ta" style="width:100%;height:140px" placeholder="${t('pasteHint')}"></textarea><button class="p" id="tok">OK</button></div>`;$('#tok').onclick=()=>{draft={sheets:[{name:'paste',rows:tsv($('#ta').value)}],n:0};importPanel()}};
+ $('#sample').onclick=()=>download('packing-list-sample.csv','﻿'+FIELDS.map(f=>t(f)).join(';')+'\r\nBOLT-M12;Bolt M12x40;80;pcs;K01;H01;C1;MEC\r\nMOTOR-01;Motor;1;pcs;K02;;IN;ELE\r\n','text/csv');
+ if(cur){$('#close').onclick=()=>{pkOpen='';render()};$('#rcvall').onclick=()=>{if(!needWho())return;cur.items.forEach(i=>receive(i,true));render();drawer()};
+  m.querySelectorAll('[data-r]').forEach(c=>c.onchange=()=>{if(needWho())receive(BY[c.dataset.r],c.checked);render();drawer()})}
+ m.querySelectorAll('[data-open]').forEach(a=>a.onclick=e=>{e.preventDefault();pkOpen=a.dataset.open;render()});
+ m.querySelectorAll('[data-p]').forEach(c=>c.onchange=()=>{c.checked?picked.add(c.dataset.p):picked.delete(c.dataset.p);$('#print').textContent=`${t('printQR')} (${picked.size})`});
+ $('#allp').onclick=()=>{picked=picked.size===P.length?new Set():new Set(P.map(p=>p.key));render()};
+ $('#size').onchange=e=>{U.labelSize=e.target.value;saveU()};$('#url').onchange=e=>{U.qrUrl=e.target.value.trim();saveU()};
+ $('#print').onclick=()=>printLabels(P.filter(p=>picked.has(p.key)));
+ $('#cam').onclick=()=>openScan('recv');
+ if(draft)importPanel()};
+const tsv=s=>s.split(/\r?\n/).map(l=>l.split('\t').map(c=>c.trim())).filter(r=>r.some(Boolean));
+function receive(i,on){if(i.st.includes('rcv'))setStep(i,'rcv',on);else put(i.id,'m',on?i.q:0)}
+function importPanel(){const el=$('#imp');if(!el||!draft)return;const sh=draft.sheets[draft.n];if(!sh||!sh.rows.length){el.innerHTML=`<div class="warn r">${t('err')}</div>`;draft=null;return}
+ if(draft.map==null||draft.for!==draft.n){Object.assign(draft,guess(sh.rows),{for:draft.n})}
+ const width=Math.max(...sh.rows.slice(0,50).map(r=>r.length)),head=draft.hr>=0?sh.rows[draft.hr]:[],cols=Array.from({length:width},(_,c)=>`${String.fromCharCode(65+c%26)}: ${head[c]||sh.rows[0][c]||''}`.slice(0,30));
+ const list=planImport(sh.rows,draft.hr,draft.map),ok=draft.map.name>=0||draft.map.code>=0;
+ el.innerHTML=`<div class="card" style="margin-bottom:12px"><div class="tools">${draft.sheets.length>1?`<select id="sheet">${draft.sheets.map((s,n)=>opt(String(n),String(draft.n),s.name)).join('')}</select>`:''}<label class="f">${t('headerRow')}<input id="hr" type="number" min="0" value="${draft.hr+1}" style="width:80px"></label>
+ ${FIELDS.map(f=>`<label class="f">${t(f)}<select data-f="${f}">${opt('-1',String(draft.map[f]),'—')}${cols.map((c,n)=>opt(String(n),String(draft.map[f]),c)).join('')}</select></label>`).join('')}</div>
+ <div style="overflow:auto"><table><tr>${FIELDS.slice(0,7).map(f=>`<th>${t(f)}</th>`).join('')}<th></th></tr>${(ok?list:[]).slice(0,8).map(x=>`<tr>${[x.code,x.name,x.q,x.unit,x.pk,x.bx,x.zn?zn(x.zn):'—'].map(v=>`<td>${esc(v)}</td>`).join('')}<td>${x.match?t('matched'):t('newItem')}</td></tr>`).join('')}</table></div>
+ <div class="tools"><button class="p" id="go" ${ok&&list.length?'':'disabled'}>${t('doImport')} (${ok?list.length:0})</button><button id="cancel">✕</button></div></div>`;
+ if($('#sheet'))$('#sheet').onchange=e=>{draft.n=+e.target.value;importPanel()};
+ $('#hr').onchange=e=>{draft.hr=Math.max(-1,+e.target.value-1);importPanel()};
+ el.querySelectorAll('[data-f]').forEach(s=>s.onchange=()=>{draft.map[s.dataset.f]=+s.value;importPanel()});
+ $('#cancel').onclick=()=>{draft=null;el.innerHTML=''};
+ $('#go').onclick=()=>{const r=applyImport(list);draft=null;alert(`${t('ok')}: +${r.a} / ${t('updated')} ${r.u}`);render()}}
+function printArea(html,cls){let p=$('#print-area');if(!p){p=document.createElement('div');p.id='print-area';document.body.appendChild(p)}p.className=cls;
+ p.innerHTML=`<div class="phead"><button class="p" id="doPrint">${t('printBtn')}</button><button id="closePrint">✕</button></div>${html}`;document.body.classList.add('printing');
+ $('#doPrint').onclick=()=>window.print();$('#closePrint').onclick=()=>{document.body.classList.remove('printing');p.innerHTML=''}}
+function printLabels(list){if(!list.length)return alert(t('selFirst'));const mv=k=>M.meta[k]?.[0]||'';
+ printArea(`<div class="labels ${U.labelSize==='S'?'small':''}">${list.map(p=>`<div class="label">${qrSvg(qrText(p))}<div><b>${esc(p.key)}</b><div>${esc(mv('code'))} · ${p.type==='box'?t('box'):t('crate')}</div><div>${esc(mv('customer'))}</div><div>${p.items.length} ${t('items')}: ${esc(p.items.slice(0,4).map(i=>i.tag).join(', '))}${p.items.length>4?'…':''}</div><div class="no">${packNo(p)}</div></div></div>`).join('')}</div>`,'lab')}
+function printItemLabels(list){if(!list.length)return;if(list.length>200&&!confirm(list.length+' '+t('items')+' – '+t('printQR')+'?'))return;const mv=k=>M.meta[k]?.[0]||'';
+ printArea(`<div class="labels ${U.labelSize==='S'?'small':''}">${list.map(i=>`<div class="label">${qrSvg(qrFor('I:'+i.id))}<div><b>${esc(i.tag)}</b><div>${esc(nameOf(i))}</div><div>${esc(mv('code'))} · ${esc(zn(i.zn))}</div><div class="no">${itemNo(i)}</div></div></div>`).join('')}</div>`,'lab')}
+/* ---------- reports, log, versions ---------- */
+let rp={from:'',to:''};
+function logRows(){return Object.values(S.log).filter(v=>{const d=day(v[0]);return(!rp.from||d>=rp.from)&&(!rp.to||d<=rp.to)}).sort((a,b)=>b[0]-a[0])}
+function logText(v){const[,,id,f,val]=v,i=BY[id],[kind,k]=String(f).split(':');const what=kind==='s'?tr(DATA.steps[k]?.[1]||[k,k,k,k]):t({m:'got',f:'flag',o:'owner',p:'crate'}[kind]||kind);return{tag:i?i.tag:id,what,val:kind==='s'||kind==='f'?(val?'✓':'✕'):val}}
+function reportHtml(){const mv=k=>M.meta[k]?.[0]||'',A=stats(ALL),L=logRows();
+ const table=(head,rows)=>`<table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+ const sum=(keys,flt,label)=>keys.map(k=>[k,stats(ALL.filter(i=>flt(i,k)))]).filter(x=>x[1].c).map(([k,s])=>[label(k),`${s.d}/${s.c}`,pct(s.p)]);
+ const doneInRange=ALL.filter(i=>info(i).done&&(!rp.from||day(lastTs(i))>=rp.from)&&(!rp.to||day(lastTs(i))<=rp.to));
+ const issues=ALL.filter(i=>{const f=info(i);return f.flag||f.skip}),open=ALL.filter(i=>{const f=info(i);return f.n&&!f.done});
+ const cols=[t('code'),t('name'),t('zone'),t('steps'),t('who'),t('lastDate'),t('note')],line=i=>[i.tag,nameOf(i),zn(i.zn),`${info(i).n}/${info(i).N}`,rec(i.id).o?.[0]||lastWho(i),lastTs(i)?day(lastTs(i)):'',rec(i.id).n?.[0]||''];
+ return`<h1>${t('repTitle')} – ${esc(mv('code'))}</h1>
+ ${table([t('customer'),t('address'),t('serial'),t('series'),t('engineer')],[[mv('customer'),mv('address'),mv('serial'),`${M.def.series} · ${M.def.chambers} ${t('chambers')}`,mv('engineer')]])}
+ <p>${t('printed')}: ${new Date().toLocaleString(LANGS[U.lang])} · ${esc(U.who)} · ${t('period')}: ${esc(rp.from||'…')} → ${esc(rp.to||'…')}</p>
+ <h2>${t('overall')}: ${pct(A.p)} (${A.d}/${A.c} ${t('items')})</h2>
+ <h3>${t('byDisc')}</h3>${table([t('disc'),t('done'),'%'],sum(Object.keys(DATA.disc),(i,k)=>i.d===k,k=>tr(DATA.disc[k])))}
+ <h3>${t('byZone')}</h3>${table([t('zone'),t('done'),'%'],sum(ZONES,(i,k)=>i.zn===k,zn))}
+ <h3>${t('attention')} (${issues.length})</h3>${table(cols,issues.map(line))}
+ <h3>${t('wip')} (${open.length})</h3>${table(cols,open.map(line))}
+ <h3>${t('doneRange')} (${doneInRange.length})</h3>${table(cols,doneInRange.map(line))}
+ <p>${t('notStarted')}: ${ALL.filter(i=>!info(i).n).length}</p><p style="margin-top:40px">${t('sign')}: ____________________ &nbsp; ${t('customer')}: ____________________</p>`}
+V.rep=m=>{const L=logRows(),days=new Map();for(const v of L){const d=day(v[0]);(days.get(d)||days.set(d,[]).get(d)).push(v)}
+ m.innerHTML=`<h2>${t('rep')}</h2><div class="tools"><label>${t('from')} <input type="date" id="from" value="${esc(rp.from)}"></label><label>${t('to')} <input type="date" id="to" value="${esc(rp.to)}"></label><button id="today">${t('today')}</button><button class="p" id="pr">${t('printRep')}</button><button id="cs">${t('csv')}</button><button id="lc">${t('logCsv')}</button></div>
+ <div class="grid"><div class="card"><h3>${t('daily')}</h3>${[...days].slice(0,60).map(([d,a],n)=>`<details ${n?'':'open'}><summary><b>${d}</b> · ${a.length} · ${esc([...new Set(a.map(v=>v[1]).filter(Boolean))].join(', '))}</summary>${a.slice(0,200).map(v=>{const x=logText(v);return`<div style="font-size:12px;border-bottom:1px solid var(--ln)">${new Date(v[0]).toLocaleTimeString(LANGS[U.lang])} · <a href="#" data-id="${esc(v[2])}">${esc(x.tag)}</a> · ${esc(x.what)} ${esc(x.val)} · ${esc(v[1])}</div>`}).join('')}</details>`).join('')||'—'}</div>
+ <div class="card"><h3>${t('versions')}</h3><div class="tools"><input id="vn" placeholder="${t('verName')}"><button class="p" id="vs">${t('saveVer')}</button></div><div id="vl">…</div></div></div>`;
+ $('#from').onchange=e=>{rp.from=e.target.value;render()};$('#to').onchange=e=>{rp.to=e.target.value;render()};$('#today').onclick=()=>{rp.from=rp.to=day(Date.now());render()};
+ $('#pr').onclick=()=>printArea(reportHtml(),'rep');$('#cs').onclick=csvReport;
+ $('#lc').onclick=()=>{const q=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};download(fileBase()+'-log.csv','﻿'+logRows().map(v=>{const x=logText(v);return[day(v[0]),new Date(v[0]).toLocaleTimeString(),v[1],x.tag,x.what,x.val].map(q).join(',')}).join('\r\n'),'text/csv')};
+ m.querySelectorAll('a[data-id]').forEach(a=>a.onclick=e=>{e.preventDefault();if(BY[a.dataset.id])pick(a.dataset.id)});
+ $('#vs').onclick=async()=>{await snapshot($('#vn').value.trim()||day(Date.now()),false);render()};
+ idbDo('readonly',o=>o.getAll()).then(a=>{const el=$('#vl');if(!el)return;const mine=a.filter(v=>v.mid===U.mid).sort((x,y)=>y.ts-x.ts);
+  el.innerHTML=mine.length?`<table>${mine.slice(0,90).map((v,n)=>`<tr><td><b>${esc(v.name)}</b><br><small>${new Date(v.ts).toLocaleString(LANGS[U.lang])} · ${esc(v.who)} · ${pct(v.p)} (${v.d}/${v.c})</small></td><td><button data-vx="${n}">JSON</button> <button data-vr="${n}">${t('restore')}</button></td></tr>`).join('')}</table>`:'—';
+  el.querySelectorAll('[data-vx]').forEach(b=>b.onclick=()=>{const v=mine[+b.dataset.vx];download(`${fileBase()}-${day(v.ts)}.json`,JSON.stringify({...machineFile(),state:v.state}),'application/json')});
+  el.querySelectorAll('[data-vr]').forEach(b=>b.onclick=()=>{if(confirm(t('restoreAsk')))restore(mine[+b.dataset.vr])})}).catch(()=>{const el=$('#vl');if(el)el.textContent=t('noVer')})};
+/* ---------- data & sync ---------- */
+V.sync=m=>{const g=U.gh,f=(id,l,v,type='text')=>`<label class="f">${l}<input id="${id}" type="${type}" value="${esc(v)}" autocomplete="off"></label>`,path=g.path&&g.path!=='progress.json'?g.path:'';
+ m.innerHTML=`<h2>${t('sync')}</h2><div class="grid"><div class="card">${f('who',t('who'),U.who)}<div class="tools"><button class="p" id="ex">${t('export')}</button><button id="all">${t('backupAll')}</button><button id="im">${t('import')}</button></div></div>
+ <div class="card"><h3>${t('gh')}</h3>${f('gr','owner/repo',g.repo)}${f('gp','path',path||`data/${fileBase()}.json`)}${f('gb','branch',g.branch)}${f('gt','token',g.token,'password')}<p style="color:var(--mu);font-size:12px">${t('ghNote')}</p><button class="p" id="gs">${t('ghDo')}</button> <span id="gm"></span></div></div>`;
+ $('#who').onchange=e=>{U.who=e.target.value.trim();saveU()};
+ for(const[id,k]of[['gr','repo'],['gb','branch'],['gt','token']])$('#'+id).oninput=e=>{g[k]=e.target.value.trim();saveU()};
+ $('#ex').onclick=()=>download(fileBase()+'.json',JSON.stringify(machineFile()),'application/json');
+ $('#all').onclick=()=>download(`stenter-backup-${day(Date.now())}.json`,JSON.stringify(WS),'application/json');
+ $('#im').onclick=()=>pickFile('.json',async f=>{importAny(JSON.parse(await f.text()));render();alert(t('ok'))});
+ $('#gs').onclick=async e=>{e.target.disabled=true;$('#gm').textContent='…';const keep=g.path;try{g.path=$('#gp').value.trim();await ghSync();$('#gm').textContent=t('ok')+' · '+new Date().toLocaleTimeString()}catch(x){$('#gm').textContent=t('err')+': '+x.message}g.path='';saveU();e.target.disabled=false}};
+/* ---------- start ---------- */
+initWS();openMachine(U.mid);save();applyLayout();render();
+if(location.hash.startsWith('#p='))if(!findScan(location.hash))alert(t('notFound'));
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#p='))findScan(location.hash)});
+function zx(z){if(z==='IN')return 2000;if(z==='OUT')return 4040+NC*1180+1900;if(z==='CAB')return 4000;return 4040+((+String(z).slice(1)||1)-1)*1180+590}
+</script></body></html>
